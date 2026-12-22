@@ -9,36 +9,23 @@
   <header><h1>Maison Alive</h1></header>
   <main id="catalogue"></main>
 <!-- SECTION CERCLE PRIVÉ / LISTE VIP -->
-<!-- DÉBUT SECTION LISTE D'ATTENTE VIP (AVEC CONFIRMATION INTÉGRÉE GRATUITE) --><form id="form-vip" action="https://formspree.io/f/mqpbgenp method="POST" style="display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; max-width: 500px; margin: 0 auto;">
- #161616; border: 1px solid #D4AF37; max-width: 680px; margin: 60px auto; padding: 40px 25px; text-align: center; color: #F8F6F0;">
-  
+<!-- DÉBUT SECTION LISTE D'ATTENTE VIP (AVEC CONFIRMATION INTÉGRÉE GRATUITE) -->
+  <section id="liste-vip" style="background-color: #161616; border: 1px solid #D4AF37; max-width: 680px; margin: 60px auto; padding: 40px 25px; text-align: center; color: #F8F6F0;">
   <p style="font-family: 'Montserrat', sans-serif; font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: #D4AF37; margin: 0 0 10px 0;">
     Cercle Privé • Avant-Première Q1 2027
   </p>
-  
   <h2 style="font-family: 'Cinzel', serif; font-size: 24px; letter-spacing: 2px; color: #F8F6F0; margin: 0 0 15px 0; font-weight: 600;">
     ACCÈS PRIORITAIRE AUX CRÉATIONS
   </h2>
-  
   <p id="vip-intro" style="font-family: 'Cormorant Garamond', serif; font-size: 19px; line-height: 1.5; color: #F3E5AB; margin: 0 0 25px 0;">
     Soyez informé en exclusivité de l’ouverture officielle des Éditions et des collections <em>L’Armure d’Or</em> &amp; <em>L’Or Solaire</em>.
   </p>
 
-  <form id="form-vip" action="https://formspree.io/f/mqpbgenp method="POST" style="display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; max-width: 500px; margin: 0 auto;">
-    <input 
-      type="email" 
-      name="email" 
-      required 
-      placeholder="Votre adresse e-mail..." 
-      aria-label="Votre adresse e-mail"
-      style="flex: 1 1 260px; padding: 14px 16px; background-color: #0A0A0A; border: 1px solid #D4AF37; color: #F8F6F0; font-family: 'Montserrat', sans-serif; font-size: 14px; outline: none;"
-    >
-    <button 
-      type="submit" 
-      style="flex: 0 1 auto; padding: 14px 28px; background-color: #D4AF37; border: 1px solid #D4AF37; color: #0A0A0A; font-family: 'Montserrat', sans-serif; font-size: 13px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; cursor: pointer;">
+  <form id="form-vip" action="https://formspree.io" method="POST" style="display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; max-width: 500px; margin: 0 auto;">
+    <input type="email" name="email" required placeholder="Votre adresse e-mail..." aria-label="Votre adresse e-mail" style="flex: 1 1 260px; padding: 14px 16px; background-color: #0A0A0A; border: 1px solid #D4AF37; color: #F8F6F0; font-family: 'Montserrat', sans-serif; font-size: 14px; outline: none;">
+    <button type="submit" style="flex: 0 1 auto; padding: 14px 28px; background-color: #D4AF37; border: 1px solid #D4AF37; color: #0A0A0A; font-family: 'Montserrat', sans-serif; font-size: 13px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; cursor: pointer;">
       Rejoindre le Cercle
     </button>
-
     <div style="width: 100%; margin-top: 12px; font-family: 'Montserrat', sans-serif; font-size: 11px; color: #A0A0A0; line-height: 1.4;">
       <label style="cursor: pointer;">
         <input type="checkbox" name="rgpd_consent" required style="accent-color: #D4AF37; margin-right: 6px; vertical-align: middle;">
@@ -47,7 +34,6 @@
     </div>
   </form>
 
-  <!-- MESSAGE DE CONFIRMATION NOIR & OR (AFFICHÉ APRÈS ENVOI) -->
   <div id="vip-merci" style="display: none; padding: 20px 10px;">
     <p style="font-family: 'Cinzel', serif; font-size: 20px; color: #D4AF37; letter-spacing: 2px; margin: 0 0 12px 0;">
       BIENVENUE DANS LE CERCLE
@@ -64,22 +50,20 @@
     document.getElementById("form-vip").addEventListener("submit", async function(e) {
       e.preventDefault();
       var form = e.target;
-      var data = new FormData(form);
       var response = await fetch(form.action, {
         method: form.method,
-        body: data,
+        body: new FormData(form),
         headers: { 'Accept': 'application/json' }
       });
       if (response.ok) {
         form.style.display = "none";
         document.getElementById("vip-intro").style.display = "none";
         document.getElementById("vip-merci").style.display = "block";
-      } else {
-        alert("Une erreur est survenue. Veuillez réessayer ou écrire à contact@lamaisonalive.com.");
       }
     });
   </script>
 </section>
+
 <!-- FIN SECTION LISTE D'ATTENTE VIP -->
 
 
