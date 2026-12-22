@@ -1,0 +1,254 @@
+/* ==========================================================================
+   CHARTE VISUELLE OFFICIELLE — LA MAISON ALIVE
+   Typographies : Cinzel | Cormorant Garamond | Montserrat
+   ========================================================================== */
+@import url('https://googleapis.com');
+
+:root {
+  --noir-profond: #0A0A0A;
+  --noir-anthracite: #161616;
+  --or-royal: #D4AF37;
+  --or-champagne: #F3E5AB;
+  --blanc-ivoire: #F8F6F0;
+  --bordeaux-noble: #5A1A26;
+  --vert-emeraude: #0F4C3A;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--noir-profond);
+  color: var(--blanc-ivoire);
+  font-family: 'Montserrat', sans-serif;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ==========================================================================
+   EN-TÊTE & NAVIGATION
+   ========================================================================== */
+header {
+  background-color: var(--noir-profond);
+  border-bottom: 1px solid rgba(212, 175, 55, 0.35);
+  padding: 24px 20px;
+  text-align: center;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+header h1 {
+  font-family: 'Cinzel', serif;
+  font-size: 26px;
+  letter-spacing: 4px;
+  color: var(--or-royal);
+  text-transform: uppercase;
+  font-weight: 600;
+}
+
+header .devise {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 17px;
+  font-style: italic;
+  color: var(--or-champagne);
+  margin-top: 6px;
+}
+
+nav {
+  margin-top: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 18px;
+}
+
+nav a {
+  color: var(--blanc-ivoire);
+  text-decoration: none;
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  transition: color 0.3s ease;
+}
+
+nav a:hover {
+  color: var(--or-royal);
+}
+
+/* ==========================================================================
+   SECTIONS & TITRES DE COLLECTIONS
+   ========================================================================== */
+main {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 40px 20px;
+}
+
+.section-pole {
+  margin-bottom: 70px;
+  padding-top: 20px;
+}
+
+.pole-header {
+  text-align: center;
+  margin-bottom: 35px;
+}
+
+.pole-badge {
+  display: inline-block;
+  font-size: 10px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--or-royal);
+  margin-bottom: 8px;
+}
+
+.pole-header h2 {
+  font-family: 'Cinzel', serif;
+  font-size: 24px;
+  letter-spacing: 2.5px;
+  color: var(--blanc-ivoire);
+  text-transform: uppercase;
+}
+
+.pole-header p {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 19px;
+  color: var(--or-champagne);
+  max-width: 650px;
+  margin: 10px auto 0;
+}
+
+/* ==========================================================================
+   GRILLE & CARTES PRODUITS
+   ========================================================================== */
+.grille-produits {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 28px;
+}
+
+.carte-produit {
+  background-color: var(--noir-anthracite);
+  border: 1px solid rgba(212, 175, 55, 0.3);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: border-color 0.3s ease, transform 0.3s ease;
+}
+
+.carte-produit:hover {
+  border-color: var(--or-royal);
+  transform: translateY(-3px);
+}
+
+/* Accents spécifiques par collection */
+.carte-produit.armure-or {
+  border-top: 3px solid var(--bordeaux-noble);
+}
+
+.carte-produit.or-solaire {
+  border-top: 3px solid var(--vert-emeraude);
+}
+
+.carte-produit.coffret-signature {
+  border: 1px solid var(--or-royal);
+}
+
+.carte-produit img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  background-color: var(--noir-profond);
+  border: 1px solid rgba(212, 175, 55, 0.15);
+  margin-bottom: 18px;
+}
+
+.carte-produit .tag-collection {
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--or-champagne);
+  margin-bottom: 6px;
+}
+
+.carte-produit h3 {
+  font-family: 'Cinzel', serif;
+  font-size: 18px;
+  letter-spacing: 1px;
+  color: var(--blanc-ivoire);
+  margin-bottom: 10px;
+}
+
+.carte-produit .description {
+  font-size: 13px;
+  color: #CCCCCC;
+  margin-bottom: 18px;
+}
+
+.carte-produit .prix {
+  font-family: 'Cinzel', serif;
+  font-size: 20px;
+  color: var(--or-royal);
+  font-weight: 700;
+  margin-bottom: 16px;
+}
+
+/* ==========================================================================
+   BOUTONS DE COMMANDE (LIENS STRIPE)
+   ========================================================================== */
+.btn-commander {
+  display: block;
+  width: 100%;
+  padding: 14px 20px;
+  background-color: var(--or-royal);
+  color: var(--noir-profond);
+  text-align: center;
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  border: 1px solid var(--or-royal);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.btn-commander:hover {
+  background-color: transparent;
+  color: var(--or-royal);
+}
+
+/* ==========================================================================
+   PIED DE PAGE (FOOTER LÉGAL)
+   ========================================================================== */
+footer {
+  background-color: var(--noir-anthracite);
+  border-top: 1px solid rgba(212, 175, 55, 0.3);
+  padding: 40px 20px;
+  text-align: center;
+  font-size: 12px;
+  color: #A0A0A0;
+}
+
+footer .liens-legaux {
+  margin: 15px 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px;
+}
+
+footer a {
+  color: var(--or-champagne);
+  text-decoration: none;
+}
+
+footer a:hover {
+  color: var(--or-royal);
+  text-decoration: underline;
+}
