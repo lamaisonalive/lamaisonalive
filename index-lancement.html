@@ -8,7 +8,42 @@
 <body>
   <header><h1>Maison Alive</h1></header>
   <main id="catalogue"></main>
-https://formspree.io/f/mqpbgenp
+<!-- SECTION CERCLE PRIVÉ / LISTE VIP -->
+<section id="liste-vip" style="background-color: #161616; border: 1px solid #D4AF37; max-width: 680px; margin: 60px auto; padding: 40px 25px; text-align: center; color: #F8F6F0;">
+  <p style="font-family: 'Montserrat', sans-serif; font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: #D4AF37; margin: 0 0 10px 0;">
+    Cercle Privé • La Maison Alive
+  </p>
+  <h2 style="font-family: 'Cinzel', serif; font-size: 24px; letter-spacing: 2px; color: #F8F6F0; margin: 0 0 15px 0; font-weight: 600;">
+    REJOINDRE LE CERCLE
+  </h2>
+  <p style="font-family: 'Cormorant Garamond', serif; font-size: 19px; line-height: 1.5; color: #F3E5AB; margin: 0 0 25px 0;">
+    Recevez en avant-première nos prochaines éditions, créations parfumées et pièces limitées.
+  </p>
+
+  <form action="https://formspree.io" method="POST" style="display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; max-width: 500px; margin: 0 auto;">
+    <input 
+      type="email" 
+      name="email" 
+      required 
+      placeholder="Votre adresse e-mail..." 
+      aria-label="Votre adresse e-mail"
+      style="flex: 1 1 260px; padding: 14px 16px; background-color: #0A0A0A; border: 1px solid #D4AF37; color: #F8F6F0; font-family: 'Montserrat', sans-serif; font-size: 14px; outline: none;"
+    >
+    <button 
+      type="submit" 
+      style="flex: 0 1 auto; padding: 14px 28px; background-color: #D4AF37; border: 1px solid #D4AF37; color: #0A0A0A; font-family: 'Montserrat', sans-serif; font-size: 13px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; cursor: pointer;">
+      Rejoindre le Cercle
+    </button>
+
+    <div style="width: 100%; margin-top: 12px; font-family: 'Montserrat', sans-serif; font-size: 11px; color: #A0A0A0; line-height: 1.4;">
+      <label style="cursor: pointer;">
+        <input type="checkbox" name="rgpd_consent" required style="accent-color: #D4AF37; margin-right: 6px; vertical-align: middle;">
+        J’accepte de recevoir les invitations privées de La Maison Alive (<a href="confidentialite.html" style="color: #D4AF37; text-decoration: underline;">Politique de confidentialité</a>).
+      </label>
+    </div>
+  </form>
+</section>
+
   <footer><a href="cgv.html">CGV</a></footer>
 </body>
 </html>
