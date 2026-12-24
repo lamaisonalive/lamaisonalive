@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Je suis Alive. Et vous ? (Édition Collector) — La Maison Alive</title>
+  <meta name="description" content="Archive éditoriale complète de l'édition collector « Je suis Alive. Et vous ? » par RemoRR SK — Éditions de La Maison Alive.">
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <style>
+    :root {
+      --bg-color: #0b0b0c;
+      --surface-color: #141417;
+      --border-color: #2a2826;
+      --gold-accent: #c8a96e;
+      --gold-muted: #8f7749;
+      --text-primary: #eae6df;
+      --text-secondary: #a8a298;
+      --font-display: 'Cinzel', serif;
+      --font-serif: 'Cormorant Garamond', Georgia, serif;
+      --font-sans: 'Inter', sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-color);
+      color: var(--text-primary);
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
+      line-height: 1.8;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 4rem 1.5rem 6rem;
+    }
+
+    /* En-tête éditorial */
+    header {
+      text-align: center;
+      padding-bottom: 3.5rem;
+      border-bottom: 1px solid var(--border-color);
+      margin-bottom: 4rem;
+    }
+
+    .brand-tag {
+      font-family: var(--font-sans);
+      font-size: 0.75rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--gold-accent);
+      margin-bottom: 1rem;
+      display: block;
+    }
+
+    h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      line-height: 1.2;
+      color: #ffffff;
+      margin-bottom: 0.75rem;
+    }
+
+    .edition-badge {
+      display: inline-block;
+      font-family: var(--font-sans);
+      font-size: 0.8rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--gold-accent);
+      border: 1px solid var(--gold-muted);
+      padding: 0.35rem 1rem;
+      margin: 0.75rem 0 1.5rem;
+    }
+
+    .author-meta {
+      font-family: var(--font-sans);
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    /* Navigation rapide */
+    nav.toc {
+      background-color: var(--surface-color);
+      border: 1px solid var(--border-color);
+      padding: 1.75rem 2rem;
+      margin-bottom: 4.5rem;
+    }
+
+    nav.toc h2 {
+      font-family: var(--font-sans);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      color: var(--gold-accent);
+      margin-bottom: 1rem;
+    }
+
+    nav.toc ul {
+      list-style: none;
+      display: grid;
+      gap: 0.6rem;
+    }
+
+    nav.toc a {
+      color: var(--text-primary);
+      text-decoration: none;
+      font-family: var(--font-sans);
+      font-size: 0.9rem;
+      transition: color 0.2s ease;
+    }
+
+    nav.toc a:hover {
+      color: var(--gold-accent);
+    }
+
+    /* Sections & Chapitres */
+    section.chapter {
+      margin-bottom: 5rem;
+      padding-bottom: 4rem;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    section.chapter:last-of-type {
+      border-bottom: none;
+    }
+
+    .chapter-label {
+      font-family: var(--font-sans);
+      font-size: 0.75rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold-accent);
+      display: block;
+      margin-bottom: 0.5rem;
+    }
+
+    h2.chapter-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.4rem, 3.5vw, 2rem);
+      color: #ffffff;
+      letter-spacing: 0.04em;
+      margin-bottom: 1.5rem;
+      line-height: 1.3;
+    }
+
+    .epigraph {
+      font-style: italic;
+      font-size: 1.35rem;
+      color: var(--gold-accent);
+      border-left: 2px solid var(--gold-accent);
+      padding-left: 1.25rem;
+      margin: 1.5rem 0 2.5rem;
+    }
+
+    p {
+      margin-bottom: 1.5rem;
+      text-align: justify;
+      hyphens: auto;
+    }
+
+    /* Lexique */
+    .lexicon-list {
+      list-style: none;
+      display: grid;
+      gap: 1.25rem;
+      margin-top: 1.5rem;
+    }
+
+    .lexicon-item {
+      background-color: var(--surface-color);
+      border-left: 3px solid var(--gold-accent);
+      padding: 1.25rem 1.5rem;
+    }
+
+    .lexicon-term {
+      font-weight: 600;
+      color: var(--gold-accent);
+      font-size: 1.3rem;
+      display: block;
+      margin-bottom: 0.35rem;
+    }
+
+    /* Mentions légales & Pied de page */
+    .colophon {
+      background-color: var(--surface-color);
+      border: 1px solid var(--border-color);
+      padding: 2rem;
+      margin-top: 3rem;
+      font-family: var(--font-sans);
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      line-height: 1.7;
+    }
+
+    .colophon h3 {
+      font-family: var(--font-display);
+      font-size: 1rem;
+      color: var(--gold-accent);
+      letter-spacing: 0.1em;
+      margin-bottom: 1rem;
+      text-transform: uppercase;
+    }
+
+    .seal {
+      text-align: center;
+      margin-top: 4rem;
+      font-family: var(--font-display);
+      font-size: 0.95rem;
+      letter-spacing: 0.35em;
+      color: var(--gold-accent);
+    }
+
+    @media (max-width: 600px) {
+      .container {
+        padding: 2.5rem 1.25rem 4rem;
+      }
+      p {
+        text-align: left;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <header>
+      <span class="brand-tag">Éditions de La Maison Alive</span>
+      <h1>Je suis Alive. Et vous&nbsp;?</h1>
+      <div class="edition-badge">Édition Collector — Archive Éditoriale</div>
+      <div class="author-meta">
+        Auteur : <strong>RemoRR SK</strong> (EI Julien BEAUPERE)<br>
+        Mise à jour intégrale : 24 décembre 2026
+      </div>
+    </header>
+
+    <nav class="toc" aria-label="Sommaire de l'édition collector">
+      <h2>Extraits &amp; Ajouts Édition Collector</h2>
+      <ul>
+        <li><a href="#chapitre-1">Chapitre 1 — L'Enfant de Lauricisque</a></li>
+        <li><a href="#chapitre-7">Chapitre 7 — Dans la gueule du loup</a></li>
+        <li><a href="#chapitre-10">Chapitre 10 — Les balles dans le dos et le père debout</a></li>
+        <li><a href="#chapitre-11">Chapitre 11 — Le Sceau dans les Entrailles : VdS et l'Appel du Peuple (2018)</a></li>
+        <li><a href="#lexique">Annexe IV — Lexique créole de La Maison Alive</a></li>
+        <li><a href="#mentions-legales">Mentions légales d'édition</a></li>
+      </ul>
+    </nav>
+
+    <!-- CHAPITRE 1 -->
+    <section id="chapitre-1" class="chapter">
+      <span class="chapter-label">Acte I — Chapitre 1</span>
+      <h2 class="chapter-title">L'Enfant de Lauricisque</h2>
+      
+      <blockquote class="epigraph">
+        «&nbsp;Qu’il pleuve, qu’il neige, l’orage épi cyclone…&nbsp;»
+      </blockquote>
+
+      <p>La rue a pourtant ses paradoxes, ses détours imprévisibles. Il y avait eu cet après-midi d’urgence où je voulais à tout prix rattraper celle qui était alors l’amour de ma vie. Je cherchais un deux-roues dans l’instant, et par un drôle de clin d’œil du destin, c’est ce même homme qui m’avait prêté son scooter pour que je file à sa poursuite. À cet instant-là, nous n’étions que deux jeunes du même quartier.</p>
+
+      <p>Mais le point de rupture a commencé par un détail banal devant l’ascenseur. Les portes s’ouvrent, je sors, nos épaules se cognent. Un choc sec, un arrêt net. Personne ne s’excuse, personne ne recule.</p>
+
+      <p>L’affaire ne s’est pas arrêtée au palier. Quelques minutes après ce face-à-face muet, je suis monté au 18<sup>e</sup> étage, dans un appartement du quartier fréquenté par des aînés que nous avions en commun. Je venais à peine de m’asseoir dans la salle à manger que la sonnette a retenti. La porte s’ouvre : c’est lui. Il entre dans la pièce sans un mot, son fusil à pompe entre les mains, et commence à y glisser des cartouches une à une, lentement, ostensiblement, sous les yeux de tous.</p>
+
+      <p>Je reste assis. À l’intérieur, la tension est brûlante — je ne connais pas encore ses véritables intentions. Vient-il pour m’intimider&nbsp;? Pour me faire peur, me menacer, m’arracher cette soumission qu’il obtient des autres&nbsp;? Tout ce dont je suis certain à cette seconde précise, c’est que je n’ai pas l’instinct de démordre. Bien au contraire : contre toute attente, même de ma propre part, ma voix s’élève dans le silence de la pièce. Je le regarde droit dans les yeux et lui demande s’il pense être le seul à connaître les armes, lui rappelant que n’importe qui peut en avoir une.</p>
+
+      <p>Il continue d’enclencher ses cartouches, le regard planté dans le mien. Voyant la pression monter jusqu’au point de rupture, l’ami avec qui j’étais monté finit par intervenir d’une voix ferme : ce n’était pas ici que nous devions régler nos affaires, ni plus ni moins. L’individu semble entendre raison. Il me fixe encore de longues secondes, sans ciller, puis tourne les talons et quitte l’appartement.</p>
+
+      <p>Une fois la porte refermée derrière lui, je refuse de m’éterniser dans cette pièce. Je ne veux pas passer pour un lâche qui se terre à l’intérieur par peur de ce qui l’attend dehors. J’attends exactement quinze minutes montre en main après son départ, puis je me lève à mon tour et je sors. Dès le pas de la porte franchi, mon corps entier se met en alerte. Chaque pas qui me sépare de mon appartement au 15<sup>e</sup> étage est un pas incertain, mais emboîté dans une posture sereine, droite, souveraine. À chaque tournant du couloir, devant chaque angle mort, à chaque marche d’escalier descendue dans le silence de la tour, un coup de feu peut éclater et toucher sa cible de plein fouet. Trois étages d’un suspense glacé où la mort peut surgir à chaque recoin. Je suis arrivé devant ma porte, intact.</p>
+
+      <p>Une nuit encore, persuadé d’avoir l’ascendant physique sur moi, il a cherché l’affrontement à mains nues. Il pensait me faire plier&nbsp;; il est reparti la bouche éclatée, surpris de découvrir qu’en face de lui se tenait un homme qui ne reculait pas d’un millimètre. J’étais le seul à lui faire face jour après jour, à visage découvert.</p>
+
+      <p>Puis vint ce soir d’encre. L’obscurité totale du quartier, à peine percée par la lueur pâle des lampadaires. Je rentre chez moi. Au détour de l’ombre, une silhouette se dresse : vêtu de noir de la tête aux pieds, le canon froid d’un fusil à pompe serré entre les mains. Tout le long du chemin — depuis la deuxième tour, en passant par l’arrière de la première tour, jusqu’au hall d’entrée — pas un mot n’est prononcé. Un silence de plomb, lourd, électrique. Il marche avec son arme entre les mains&nbsp;; moi, je poursuis ma route. Je n’ai pas tremblé. Je n’ai pas accéléré le pas. Je n’ai pas bronché.</p>
+
+      <p>Les portes de l’ascenseur s’ouvrent, et nous entrons tous les deux. Enfermés dans cette cage métallique étroite, face à face, direction le 15<sup>e</sup> et le 18<sup>e</sup> étage. Du début de la marche jusqu’à l’intérieur de cette cabine, il aurait pu presser la détente et me tirer dans le dos à tout moment. Arrivé à mon palier, au 15<sup>e</sup> étage, les portes s’ouvrent sur le couloir désert. Je sais pertinemment qu’en franchissant ce seuil pour regagner ma porte, je peux mourir à la seconde même, abattu par derrière comme un chien dans le silence du béton, sans que personne ne sache jamais ce qui s’est réellement passé entre ces murs. Pourtant, je ne sais pas ce qui m’a pris à cet instant précis : avant de sortir de l’ascenseur, je n’ai pas pu m’empêcher de lui adresser quelques mots — comme si ces mots devaient être les derniers de ma vie, lancés droit dans les yeux pour lui montrer que même face au canon, mon esprit restait libre et debout.</p>
+    </section>
+
+    <!-- CHAPITRE 7 -->
+    <section id="chapitre-7" class="chapter">
+      <span class="chapter-label">Acte II — Chapitre 7</span>
+      <h2 class="chapter-title">Dans la gueule du loup</h2>
+
+      <p>C’était plonger dans la gueule du loup : son nouvel immeuble faisait face à celui de la mère de mon agresseur — alors que celui-ci était encore en cavale, pour plus d’un an — et la copine du grand frère de mon tireur vivait dans mon propre bâtiment. Chaque jour, je sortais avec la peur au ventre sans rien laisser paraître, craignant surtout pour ma famille. Un jour, le grand frère a même osé me demander de ne pas éliminer son petit frère, alors que des amis m’avaient proposé dès l’hôpital de le faire disparaître.</p>
+
+      <p>C’est également à cette époque que la vérité m’a rattrapé à retardement. Un jour, en rentrant d’une tournée avec mon grand frère, juste avant de garer la voiture, il finit par me confier ce qu’il m’avait toujours caché : quelque temps plus tôt, ce même individu l’avait suivi jusque devant notre domicile et avait pratiquement menacé d’entrer pour s’en prendre à notre mère. Mon frère n’avait jamais osé me le révéler. En entendant ces mots dans l’habitacle, je suis resté sidéré : il me semblait impossible qu’une telle chose ait pu se produire sans que je ne l’apprenne que maintenant. Jusqu’à aujourd’hui encore, la même question me traverse l’esprit : à l’époque, aurais-je jamais pu entendre pareille menace sans y remédier de manière irréversible&nbsp;? Une fois de plus, tout s’était joué <em>o milimèt prè</em> — au millimètre près.</p>
+    </section>
+
+    <!-- CHAPITRE 10 -->
+    <section id="chapitre-10" class="chapter">
+      <span class="chapter-label">Acte III — Chapitre 10</span>
+      <h2 class="chapter-title">Les balles dans le dos et le père debout</h2>
+
+      <p>La cartouche de 2007 n’a pas été ma seule blessure : j’ai aussi encaissé les trahisons par-derrière. À Montpellier, lorsque j’ai choisi de m’isoler temporairement pour bâtir mes projets et stabiliser mon patrimoine, un ancien proche du quartier — à qui j’avais fait confiance pour la gestion d’un bien immobilier et qui a fini par avouer devant témoin qu’il jalousait mes acquis — a détourné mes biens, roulé avec ma voiture sans permis, refusé de me la restituer et détourné des dizaines de milliers d’euros promis. Pire encore : lorsque je me suis présenté en bus devant chez lui, appuyé sur un bâton et portant une attelle au bras pour réclamer simplement mon dû, il a poussé la lâcheté jusqu’à appeler la police contre moi. Peu après, un autre jeune issu du quartier, rejeté de tous et à qui j’avais pourtant ouvert ma porte, offert le gîte et le couvert, a disparu sans explication après m’avoir volé de l’argent et fait perdre un second véhicule.</p>
+
+      <p>Face à de tels actes, une seule question demeure, simple et tranchante : auraient-ils osé une seule seconde tenter pareille infamie si j’avais été debout sur mes deux jambes valides&nbsp;? Leur fuite est leur propre condamnation. Ils ont pris des biens matériels&nbsp;; ils n’ont jamais pu toucher à mon honneur.</p>
+
+      <p>Au milieu de ces tempêtes, j’avais pourtant réussi à bâtir un socle solide à Montpellier. J’étais devenu propriétaire de mon appartement — une victoire silencieuse arrachée à force de ténacité malgré le verdict des médecins. Ma mère devait venir me rejoindre pour contempler de ses propres yeux mes avancées et cette nouvelle vie. Ses bagages étaient déjà faits, bouclés, prêts pour le départ. Mais le 19 décembre 2012, cinq jours seulement avant de monter dans l’avion, elle s’est éteinte. Ses valises étaient prêtes, oui — mais pas pour la destination que nous avions prévue. Depuis ce jour, chaque victoire que je construis brille aussi en sa mémoire.</p>
+
+      <p>Et dans cette traversée, mon rôle de père est resté mon roc. En 2013, à la mairie de Montpellier, j’ai reconnu mon fils et décidé de l’élever seul. Je l’ai fait venir de Guadeloupe à six ans et je l’ai élevé seul jusqu’à ses dix-sept ans, malgré mon handicap caché. Et lorsque j’ai senti ma santé basculer début 2023, j’ai eu la lucidité de l’évacuer auprès de sa mère en région parisienne pour le protéger.</p>
+    </section>
+
+    <!-- CHAPITRE 11 -->
+    <section id="chapitre-11" class="chapter">
+      <span class="chapter-label">Acte IV — Chapitre 11</span>
+      <h2 class="chapter-title">Le Sceau dans les Entrailles — VdS et l'Appel du Peuple (2018)</h2>
+
+      <p>L’adversité ne met pas seulement le corps à l’épreuve&nbsp;; elle agit comme un révélateur implacable sur la valeur réelle des hommes.</p>
+
+      <p>À Montpellier, la musique m’avait offert un autre terrain d’expression. Au sein du collectif VdS — Vent du Sud, nous réunissions plusieurs artistes entre rap, dancehall et reggae. Le talent était bien présent, brut et vibrant. Nous avions même croisé la route d’un homme qui se présentait comme producteur, prénommé Alexesi. Malgré nos doutes légitimes au départ sur ses véritables intentions, cet homme avait pris le risque de miser financièrement sur certains d’entre nous. Mais là où le bât blesse, c’est que beaucoup parmi nous se sont révélés plus perfides que prolifiques. Certains ont abusé de la générosité d’Alexesi, pendant que la vie et les responsabilités personnelles rattrapaient chacun de son côté.</p>
+
+      <p>Avec le recul, une vérité s’est imposée : nous avions cette fenêtre de revendications grand ouverte sur la rue, nombreux en arboraient l’allure, le style et le phrasé — mais très peu en faisaient réellement partie. Car la rue ne repose ni sur un look, ni sur un visuel, ni sur des rimes : la rue est un état d’esprit, une manière de vivre, un sceau gravé dans les entrailles. Et c’est uniquement selon ce que tu encaisses en silence que l’on mesure si une charge est trop lourde pour ton estomac. Au fond, une seule question subsiste : qui, parmi les membres de ce collectif, s’est vraiment soucié du groupe au-delà de son propre intérêt&nbsp;?</p>
+
+      <p>Cette exigence de loyauté envers les miens ne m’a jamais quitté. En fin juillet 2018, alors que la Guadeloupe gronde sous un mot d’ordre qui résonne au fond de mes tripes — «&nbsp;Nou anrajé, nou an kolè&nbsp;» (nous sommes enragés, nous sommes en colère) —, je décide de prendre l’avion pour rejoindre les manifestations.</p>
+      <p>Mais le jour même de la finale de la Coupe du monde de football, mon départ vire au parcours du combattant. On dit généralement «&nbsp;jamais deux sans trois&nbsp;»&nbsp;; ce jour-là, j’ai reçu plus de cinq avertissements successifs, comme autant de signaux d’un risque à me retrouver sur place. Première tentative d’embarquement : bagages à main rangés, attachés sur nos sièges, débarquement d’urgence avant même le décollage pour problème technique. Deuxième tentative : nous décollons enfin et approchons des côtes bretonnes lorsque l’écran de bord affiche le demi-tour vers Paris pour une nouvelle avarie. Pour un vol prévu à 16&nbsp;h&nbsp;00, j’étais encore bloqué à l’aéroport passé 19&nbsp;h&nbsp;30.</p>
+
+      <p>Conduit vers des hôtels pour les voyageurs venus de province, je suis resté bloqué quatre jours entiers sans la moindre prise en charge de mon handicap. Je garde encore les vidéos où je me filmais en sueur, marchant d’un hôtel à l’autre avec mes deux jambes en sang à cause du frottement de mes attelles releveuses. J’avais raté la majeure partie des dates de rassemblement, mon corps saignait, mais je suis parti quand même.</p>
+
+      <p>Arrivé en Guadeloupe, j’ai pu me rendre face à la mairie de Pointe-à-Pitre grâce au soutien précieux de mon amie Wendy — une femme présente tant de fois pour moi, à qui je regrette profondément de ne pas avoir su rendre la pareille le jour où elle a eu besoin de mon aide. Là-bas, porté par la fraternité d’un jeune homme nommé Dross, j’ai pris la parole sous les yeux de tous, devant la population rassemblée. Plus tard encore, alors que je me préparais à nouveau à faire le choix de rentrer au pays pour le peuple, un appel glaçant m’apprenait la veille du départ que mon ami Zonzon venait de recevoir une balle dans la tête. Une fois de plus, tout s’était joué <em>o milimèt prè</em>.</p>
+    </section>
+
+    <!-- ANNEXE IV : LEXIQUE CRÉOLE -->
+    <section id="lexique" class="chapter">
+      <span class="chapter-label">Annexe IV — Pages 34–35</span>
+      <h2 class="chapter-title">Lexique créole de La Maison Alive</h2>
+
+      <ul class="lexicon-list">
+        <li class="lexicon-item">
+          <span class="lexicon-term">Qu’il pleuve, qu’il neige, l’orage épi cyclone</span>
+          Expression créole signifiant «&nbsp;quoi qu’il arrive, par tous les temps et face à toutes les tempêtes&nbsp;».
+        </li>
+        <li class="lexicon-item">
+          <span class="lexicon-term">O milimèt prè</span>
+          «&nbsp;Au millimètre près&nbsp;» — exprime cette infime frontière sur laquelle bascule un destin.
+        </li>
+        <li class="lexicon-item">
+          <span class="lexicon-term">Nou anrajé, nou an kolè</span>
+          «&nbsp;Nous sommes enragés, nous sommes en colère&nbsp;» — cri de ralliement populaire guadeloupéen en juillet 2018.
+        </li>
+      </ul>
+    </section>
+
+    <!-- MENTIONS LÉGALES -->
+    <footer id="mentions-legales" class="colophon">
+      <h3>Mentions légales d'édition</h3>
+      <p>
+        <strong>La Maison Alive</strong> n'est pas encore une simple maison de création.<br>
+        <strong>Éditeur :</strong> EI Julien BEAUPERE — Éditions de La Maison Alive<br>
+        <strong>Dépôt légal :</strong> 1<sup>er</sup> trimestre 2027<br>
+        <strong>ISBN :</strong> [À compléter après demande gratuite auprès de l'AFNIL]<br>
+        Achevé d'imprimer en France — Loi n°&nbsp;49-956 du 16 juillet 1949
+      </p>
+      <p style="margin-bottom: 0;">
+        Texte mis à jour et sécurisé juridiquement conformément à la loi du 29 juillet 1881 et à l'article 9 du Code civil.
+      </p>
+    </footer>
+
+    <div class="seal">• LA MAISON ALIVE •</div>
+  </div>
+
+</body>
+</html>
+
+
+
