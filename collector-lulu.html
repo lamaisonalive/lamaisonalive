@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Je suis Alive. Et vous ? — Édition Collector (Lulu A5)</title>
+<link rel="preconnect" href="https://googleapis.com">
+<link rel="preconnect" href="https://gstatic.com" crossorigin>
+<link href="https://googleapis.com" rel="stylesheet">
+<style>
+  @page {
+    size: 148mm 210mm;
+    margin: 0;
+  }
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+  body {
+    background: #e5e5e5;
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    color: #0A0A0A;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .page {
+    width: 148mm;
+    height: 210mm;
+    background: #FFFFFF;
+    margin: 10mm auto;
+    padding: 18mm 16mm 18mm 16mm;
+    position: relative;
+    page-break-after: always;
+    overflow: hidden;
+  }
+  @media print {
+    body { background: #FFFFFF; }
+    .page { margin: 0; box-shadow: none; }
+  }
+  .folio {
+    position: absolute;
+    bottom: 10mm;
+    left: 0;
+    right: 0;
+    text-align: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 9.5pt;
+    color: #9A7B2C;
+  }
+  .kicker {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 7pt;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: #B8922E;
+    margin-bottom: 3mm;
+  }
+  h1, h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 700;
+    color: #0A0A0A;
+  }
+  h2 {
+    font-size: 18pt;
+    line-height: 1.2;
+    margin-bottom: 3mm;
+  }
+  .gold-rule {
+    border: none;
+    border-top: 0.6pt solid #D4AF37;
+    margin: 3mm 0 5mm 0;
+  }
+  p {
+    font-size: 10.8pt;
+    line-height: 1.48;
+    text-align: justify;
+    margin-bottom: 3.5mm;
+    color: #161616;
+  }
+  .dropcap::first-letter {
+    float: left;
+    font-family: 'Cinzel', serif;
+    font-size: 32pt;
+    line-height: 0.85;
+    padding-right: 2.5mm;
+    padding-top: 1mm;
+    color: #9A7B2C;
+    font-weight: 700;
+  }
+  .quote-box {
+    background: #F8F6F0;
+    border-top: 0.6pt solid #D4AF37;
+    border-bottom: 0.6pt solid #D4AF37;
+    padding: 4mm 5mm;
+    margin: 5mm 0;
+    text-align: center;
+    font-style: italic;
+    font-weight: 600;
+    font-size: 10.5pt;
+    color: #0A0A0A;
+  }
+  .quote-box p {
+    text-align: center;
+    margin-bottom: 0;
+  }
+  .sidebar-quote {
+    border-left: 1.5pt solid #D4AF37;
+    padding-left: 4mm;
+    margin: 4mm 0 5mm 0;
+    font-style: italic;
+    font-size: 10.5pt;
+    color: #161616;
+  }
+  .info-box {
+    background: #F8F6F0;
+    border: 0.6pt solid #D4AF37;
+    padding: 4mm 5mm;
+    margin: 4mm 0;
+  }
+  .info-box h4 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 10.5pt;
+    font-weight: 700;
+    margin-bottom: 1.5mm;
+  }
+  .info-box p {
+    font-size: 9.8pt;
+    line-height: 1.4;
+    margin-bottom: 0;
+  }
+  .frame-box {
+    border: 0.75pt solid #B8922E;
+    padding: 12mm 8mm;
+    text-align: center;
+  }
+  .center-page {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+  }
+  .monogram-placeholder {
+    width: 14mm;
+    height: 16mm;
+    margin: 0 auto 4mm auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Cinzel', serif;
+    font-size: 24pt;
+    font-weight: 700;
+    color: #D4AF37;
+  }
+  .seal-placeholder {
+    width: 16mm;
+    height: 16mm;
+    border: 0.8pt solid #D4AF37;
+    border-radius: 50%;
+    margin: 5mm auto 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Cinzel', serif;
+    font-size: 7pt;
+    letter-spacing: 0.1em;
+    color: #9A7B2C;
+  }
+  .legal p {
+    text-align: left;
+    font-size: 9.5pt;
+    line-height: 1.42;
+    margin-bottom: 2.2mm;
+  }
+  .toc-list {
+    list-style: none;
+    font-size: 9.6pt;
+    line-height: 1.42;
+  }
+  .toc-list li {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 1.2mm;
+  }
+  .toc-sub {
+    padding-left: 5mm;
+  }
+  .poem p {
+    text-align: left;
+    font-size: 10pt;
+    line-height: 1.42;
+    margin-bottom: 3.5mm;
+  }
+  .writing-lines {
+    margin-top: 6mm;
+  }
+  .writing-lines div {
+    border-bottom: 0.5pt solid #D4AF37;
+    height: 7.5mm;
+  }
+  .footer-brand {
+    text-align: center;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 6.5pt;
+    letter-spacing: 0.25em;
+    color: #B8922E;
+    margin-top: 6mm;
+  }
+</style>
+</head>
+<body>
+
+<!-- PAGE 1 : FAUX-TITRE -->
+<div class="page center-page">
+  <div class="monogram-placeholder">A</div>
+  <div style="font-family:'Cinzel',serif; font-size:13pt; letter-spacing:0.25em; font-weight:700; margin-bottom:3mm;">JE SUIS ALIVE.</div>
+  <div style="font-style:italic; font-size:11pt; color:#9A7B2C;">Et vous ?</div>
+</div>
+
+<!-- PAGE 2 : PAGE DE TITRE -->
+<div class="page center-page">
+  <div class="frame-box" style="width:100%;">
+    <div class="kicker" style="margin-bottom:5mm;">ÉDITIONS DE LA MAISON ALIVE</div>
+    <div class="monogram-placeholder">A</div>
+    <div style="font-family:'Cinzel',serif; font-size:15pt; letter-spacing:0.22em; font-weight:700; margin-bottom:3mm;">JE SUIS ALIVE.</div>
+    <div style="font-style:italic; font-size:11.5pt; color:#9A7B2C; margin-bottom:5mm;">Et vous ?</div>
+    <div style="color:#D4AF37; font-size:10pt; margin-bottom:5mm;">— ◆ —</div>
+    <p style="text-align:center; font-style:italic; font-weight:600; margin-bottom:1mm;">Plus qu'un survivant. Vivant.</p>
+    <p style="text-align:center; font-style:italic; font-weight:600; margin-bottom:7mm;">Mes cicatrices sont mon armure.</p>
+    <div style="font-weight:700; font-size:12pt; margin-bottom:2mm;">RemoRR SK</div>
+    <div style="font-style:italic; font-size:9.8pt; color:#9A7B2C;">San kombin’ Doubout’Dèyè Ça</div>
+    <div style="font-style:italic; font-size:9.5pt; color:#444;">Stand up behind that until death</div>
+    <div style="font-style:italic; font-size:9.5pt; color:#9A7B2C; margin-bottom:7mm;">Chaque battement compte.</div>
+    <div style="font-family:'Cinzel',serif; font-size:7.5pt; letter-spacing:0.22em;">https://lamaisonalive.com</div>
+  </div>
+  <div class="folio">2</div>
+</div>
+
+<!-- PAGE 3 : MENTIONS LÉGALES -->
+<div class="page legal" style="display:flex; flex-direction:column; justify-content:center;">
+  <p><strong>Titre :</strong> Je suis Alive. Et vous ?</p>
+  <p><strong>Auteur :</strong> RemoRR SK (<em>San kombin’ Doubout’Dèyè Ça</em>)</p>
+  <p><strong>Édition :</strong> Édition Collector — Récit autobiographique</p>
+  <p><strong>Éditeur :</strong> Éditions de La Maison Alive — EI Julien BEAUPERE</p>
+  <p><strong>Siège social :</strong> 29 Avenue Jean Jaurès, 51170 Fismes, France</p>
+  <p><strong>SIREN :</strong> 133 614 677</p>
+  <p><strong>ISBN :</strong> [À compléter après attribution AFNIL]</p>
+  <p><strong>Dépôt légal :</strong> 1er trimestre 2027 (Bibliothèque nationale de France)</p>
+  <p><strong>Imprimeur :</strong> Lulu Press, Inc. (Impression à la demande)</p>
+  <p><strong>Prix public :</strong> 45,00 € TTC <em>(TVA non applicable, art. 293 B du CGI)</em></p>
+  <br>
+  <p>© 2027 RemoRR SK — La Maison Alive.</p>
+  <p>Tous droits de reproduction, d'adaptation et de traduction réservés pour tous pays (art. L.122-4 du Code de la propriété intellectuelle).</p>
+  <br>
+  <p style="font-style:italic; color:#9A7B2C;">« La Maison Alive n'est pas encore une simple collection textile : elle vit déjà pleinement au sein du cœur de chacun d'entre nous. »</p>
+  <br>
+  <p><strong>Contact :</strong> contact@lamaisonalive.com</p>
+  <p><strong>Site officiel :</strong> https://lamaisonalive.com</p>
+  <div class="folio">3</div>
+</div>
+
+<!-- PAGE 4 : DÉDICACE -->
+<div class="page center-page">
+  <div class="kicker">D É D I C A C E</div>
+  <div style="color:#D4AF37; font-size:10pt; margin-bottom:6mm;">— ◆ —</div>
+  <p style="text-align:center; font-weight:700; font-size:11.5pt; margin-bottom:4mm;">À mon fils et à ma fille.</p>
+  <p style="text-align:center; font-style:italic; margin-bottom:6mm;">Vous êtes mon sang, ma lumière et ma force chaque matin.<br>Tout ce que j'ai traversé dans l'ombre, tout ce que j'ai encaissé en silence,<br>c'était pour rester debout devant vous et vous montrer<br>qu'aucune tempête n'est plus forte que l'amour d'un père.</p>
+  <p style="text-align:center; font-style:italic; margin-bottom:6mm;">À ma famille, à ma petite sœur et à ceux qui n'ont jamais<br>détourné le regard lorsque la nuit semblait sans fin.</p>
+  <p style="text-align:center; font-style:italic; margin-bottom:6mm;">À tous les enfants des trois tours Gabarre de Lauricisque : nos<br>murs se sont effacés, mais notre mémoire reste debout.</p>
+  <p style="text-align:center; font-style:italic;">À chaque être humain qui porte une cicatrice invisible : puisse<br>ce livre vous rappeler que vous êtes encore vivant.</p>
+  <div class="folio">4</div>
+</div>
+
+<!-- PAGE 5 : SOMMAIRE -->
+<div class="page">
+  <div class="kicker">S O M M A I R E</div>
+  <h2>Table des Matières</h2>
+  <hr class="gold-rule">
+  <ul class="toc-list">
+    <li><span>Ouverture — Je suis Alive. Et vous ? (<em>Manifeste</em>)</span><span>6</span></li>
+    <li><span>Mémoire de Pierre et d'Âme — Les Trois Tours Gabarre (1972–2021)</span><span>8</span></li>
+    <li><span><strong>Acte I : L'Avant — Chapitre 1 : L'enfant de Lauricisque</strong></span><span>10</span></li>
+    <li><span><strong>Acte II : L'Impact — Chapitre 2 : Le 1er mai 2007</strong></span><span>14</span></li>
+    <li><span><strong>Acte III : La Traversée du Feu</strong></span><span>18</span></li>
+    <li class="toc-sub"><span>Chapitre 3 : C'est donc ainsi que l'on meurt</span><span>19</span></li>
+    <li class="toc-sub"><span>Chapitre 4 : Le réveil et le verdict</span><span>20</span></li>
+    <li class="toc-sub"><span>Chapitre 5 : L'avalanche et l'hélicoptère</span><span>21</span></li>
+<!-- PAGE 19 : CHAPITRE 3 -->
+<div class="page">
+  <div class="kicker">C H A P I T R E &nbsp; 3</div>
+  <h2>C'est donc ainsi que l'on meurt</h2>
+  <hr class="gold-rule">
+  <p class="dropcap">J'ai entendu le bruit sourd de la détonation. Devant moi, le canon fume encore, pointé droit dans ma direction. Je baisse les yeux vers mon ventre : sur mon flanc gauche, j'aperçois un énorme trou. Pourtant, je n'ai rien senti. Aucune douleur. Mais aussitôt, mes deux jambes deviennent raides, tendues à l'extrême, et je m'écroule au sol. À partir de cet instant, je ne sens plus du tout le bas de mon corps.</p>
+  <p>À côté de moi, j'entends mon ami hurler à la mort, comme un porc que l'on égorge. Moi, je suis allongé sur le bitume et la seule pensée qui traverse mon esprit est d'un calme étrange : <em>C'est donc ainsi que l'on meurt</em>. Pourtant, mon instinct de survie et ma formation militaire au RSMA reprennent le dessus. Je me force à ne pas paniquer, régulant ma respiration avec contrôle.</p>
+  <p>Un pote s'agenouille près de moi, me tient la main et me lâche en créole : « Ou vwè sa ! Ou two enmé pran ba moun. » — Tu as vu ça ! Tu aimes trop prendre pour les autres. Je lui réponds du tac au tac : « Tu me dis ça là, mais j'aurais fait la même chose pour toi. »</p>
+  <p>À quelques mètres, l'agresseur ramasse ses douilles vides, recharge encore son fusil et demande si nous allons voir la police. Un « grand » du quartier tente de le dissuader. Désemparé par les hurlements d'agonie de mon pote, je finis par lui répondre que non, nous n'allions pas voir la police. Ce grand du quartier a joué un rôle primordial, faisant des allers-retours incessants entre nous deux pour veiller sur nous. Un mélange indescriptible d'humanité profonde et de dureté brute.</p>
+  <div class="folio">19</div>
+</div>
+
+<!-- PAGE 20 : CHAPITRE 4 -->
+<div class="page">
+  <div class="kicker">C H A P I T R E &nbsp; 4</div>
+  <h2>Le réveil et le verdict</h2>
+  <hr class="gold-rule">
+  <p class="dropcap">Entre le bitume de Lauricisque et les draps blancs de l'hôpital, il y a le vide. Je n'ai aucun souvenir de l'arrivée des pompiers. Lorsque je reprends conscience au CHU, le verdict des médecins tombe, froid et chirurgical : je ne remarcherai plus. Pire encore, on m'annonce que je ne pourrai même pas tenir assis.</p>
+  <p>Les dégâts causés par la cartouche sont tels que l'équipe médicale envisage d'amputer l'une de mes jambes. C'est à ce moment précis que ma petite sœur entre en scène : avec une détermination admirable, elle s'y est fermement opposée. Grâce à son refus catégorique, j'ai gardé ma jambe.</p>
+  <p>J'ai passé un mois et quatre jours au CHU avant d'être transféré en centre de rééducation à la clinique Les Eaux Marines, au Moule. Sur mon lit d'hôpital, j'ai aussi découvert les échos du dehors : le pourquoi de l'altercation initiale, qui avait essuyé mon sang avant l'arrivée de la police, qui avait évacué l'agresseur en voiture, et les rumeurs qui prétendaient que j'avais été appelé à la rescousse. Moi seul savais pourquoi j'avais crié.</p>
+  <div class="folio">20</div>
+</div>
+
+<!-- PAGE 21 : CHAPITRE 5 -->
+<div class="page">
+  <div class="kicker">C H A P I T R E &nbsp; 5</div>
+  <h2>L'avalanche et l'hélicoptère</h2>
+  <hr class="gold-rule">
+  <p class="dropcap">De juin à décembre 2007, la clinique Les Eaux Marines au Moule est devenue mon nouveau monde. Ma petite sœur et moi avions été élevés seuls par notre père, un homme dur à la tâche, qui m'avait remis à ma mère à mes quinze ans après que j'avais désobéi à ses exigences. Dépassée et fatiguée mentalement, ma mère ne pouvait pas suivre la cadence. Moi qui étais jusque-là l'homme de la maison, je me retrouvais dans un tout autre combat.</p>
+  <p>C'est à l'hôpital que les douleurs avaient commencé, et elles se poursuivaient en clinique. Déjà au CHU, je passais des jours et des nuits blanches à fixer mes orteils pour leur ordonner de bouger. Le jour où j'ai vu l'un d'eux frémir et que je l'ai annoncé, personne n'a voulu me croire. Moi, je savais faire la différence entre l'immobile et le mobile.</p>
+  <p>Lorsque l'effet de la morphine s'estompait et qu'il fallait attendre des heures avant la dose suivante, mon esprit de secouriste inventait une échappatoire pour tenir le coup : je m'imaginais enseveli sous la neige après une avalanche avec un skieur terrorisé. Sauveteur en montagne, je lui parlais doucement pour l'empêcher de paniquer, faisant remonter un bâton jusqu'à la surface pour guider l'hélicoptère des secours. Et quand j'entendais enfin les pales de l'hélicoptère approcher, c'était le bruit des pas de l'infirmière qui traversait le couloir pour m'apporter ma morphine.</p>
+  <p>Au CHU, les infirmières m'avaient appris que j'avais reçu plus d'une centaine d'appels du monde entier — mais aussi qu'un ou plusieurs individus armés avaient pénétré dans l'enceinte de l'hôpital pour tenter de finir le boulot, obligeant l'équipe à me cacher dans une chambre isolée. Une narration où je sortais en héros dérangeait ceux qui voulaient maintenir la peur.</p>
+  <div class="folio">21</div>
+</div>
+
+<!-- PAGE 22 : CHAPITRE 6 -->
+<div class="page">
+  <div class="kicker">C H A P I T R E &nbsp; 6</div>
+  <h2>Debout sur mes béquilles</h2>
+  <hr class="gold-rule">
+  <p class="dropcap">Arrivé allongé à la clinique du Moule, j'ai reçu un fauteuil roulant. Je me souviens de ne plus rien sentir du bas de mon corps à partir des reins, de devoir soulever mes jambes avec mes bras pour les déplacer, de ramper au sol pour avancer malgré les douleurs physiques et psychologiques.</p>
+  <p>Heureusement, j'ai été entouré d'affection : des visites constantes, des infirmières qui me considéraient comme une pépite et m'ont donné bien plus que des soins, et ce jeune du Moule en fauteuil roulant dont les mots me revitalisaient. Avec Shyness, Tipyè, Shaba, Piksou et Jimmy, mes acolytes du moment, nous avons créé notre propre « petit ghetto » pour échanger, rire et <em>voyé la fimé monté</em>. À aucun moment la vie ne m'a laissé périr.</p>
+  <p>À ma sortie en décembre 2007, j'ai refusé de quitter la clinique en fauteuil roulant. J'ai décliné l'offre, préférant partir debout avec des béquilles, en traînant tout mon côté gauche. Tout le monde pensait que j'exagérais. Je suis sorti comme j'avais survécu : debout.</p>
+  <div class="folio">22</div>
+</div>
+
+<!-- PAGE 23 : ACTE IV -->
+<div class="page center-page">
+  <div class="frame-box" style="width:100%;">
+    <div class="kicker">A C T E &nbsp; I V</div>
+    <h2 style="font-size:21pt; margin-bottom:4mm;">L'Épreuve du Silence</h2>
+    <div style="color:#D4AF37; font-size:10pt; margin-bottom:4mm;">— ◆ —</div>
+    <p style="text-align:center; font-style:italic;">Seize années de guerre invisible, de paternité et de résilience</p>
+  </div>
+  <div class="folio">23</div>
+</div>
+
+<!-- PAGE 24 : CHAPITRE 7 -->
+<div class="page">
+  <div class="kicker">C H A P I T R E &nbsp; 7</div>
+  <h2>Dans la gueule du loup</h2>
+  <hr class="gold-rule">
+  <p class="dropcap">Avant le drame, je dormais dans un squat pour soulager ma mère des factures d'eau et d'électricité ; toutes mes affaires y ont disparu après le tir. À ma sortie de clinique, l'administration venait d'attribuer un nouvel appartement à ma mère à Lauricisque. Après un passage chez mon père où je ne me sentais plus à ma place dans sa nouvelle vie de famille, j'ai choisi de retourner chez ma mère.</p>
+  <p>C'était plonger dans la gueule du loup : son nouvel immeuble faisait face à celui de la mère de mon agresseur — alors que celui-ci était encore en cavale, pour plus d'un an — et la copine du grand frère de mon tireur vivait dans mon propre bâtiment. Chaque jour, je sortais avec la peur au ventre sans rien laisser paraître, craignant surtout pour ma famille. Un jour, le grand frère a même osé me demander de ne pas éliminer son petit frère, alors que des amis m'avaient proposé dès l'hôpital de le faire disparaître.</p>
+  <p>Malgré le danger, je continuais de vivre : soirées Nuit Blanche sur la plage, retour sur le parcours sportif en titubant avec mes béquilles. En 2009, lors de la grève générale en Guadeloupe, j'ai laissé mes béquilles à l'appartement. Incapable de me retourner si on m'appelait sous peine de tomber, je m'arrêtais près des poteaux électriques en faisant semblant de téléphoner pour reprendre mon souffle. J'ai même acheté un scooter Fly 100 avec mon ami Dk, malgré la colère compréhensible de ma mère, pour ne plus dépendre de personne.</p>
+  <div class="folio">24</div>
+</div>
+
+<!-- PAGE 25 : CHAPITRE 8 -->
+<div class="page">
+  <div class="kicker">C H A P I T R E &nbsp; 8</div>
+  <h2>La valise à roulettes et le froid de Marseille</h2>
+  <hr class="gold-rule">
+  <p class="dropcap">Étouffé par cette pression permanente, j'ai entamé des démarches pour intégrer un Centre de Rééducation Professionnelle (CRP) à Marseille. Dès septembre 2009, chaque fois que je recevais une date repoussée ensuite par l'administration, ma mère et la mère de mon fils — car j'avais déjà un petit garçon né en 2006 en Guadeloupe, âgé d'un an et quatre mois au moment du drame — se moquaient gentiment sans me croire. Quand le départ fut fixé en janvier 2010, je n'ai rien dit et je suis parti.</p>
+  <p>Je me suis envolé seul vers le centre de la Rougière à Marseille, sans fauteuil ni béquilles, prenant pour seul appui une valise à roulettes choisie pour sa solidité. Dans cet univers inconnu et blanc, j'ai décroché mon diplôme de chargé de clientèle à distance (niveau IV). J'ai marché des heures pour trouver mes stages, mes attelles faisant saigner mon tibia et mon mollet atrophié sous le pantalon. Mais ma volonté faisait tellement illusion que tout le monde croyait à une simple foulure à la cheville.</p>
+  <div class="folio">25</div>
+</div>
+
+<!-- PAGE 26 : CHAPITRE 9 -->
+<div class="page">
+  <div class="kicker">C H A P I T R E &nbsp; 9</div>
+  <h2>Le nom de l'ombre — Le syndrome de la queue de cheval</h2>
+  <hr class="gold-rule">
