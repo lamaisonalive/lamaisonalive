@@ -10,13 +10,13 @@
   <link href="https://googleapis.com" rel="stylesheet">
   <style>
     :root {
-      --bg-color: #0b0b0c;
-      --surface-color: #141417;
-      --border-color: #2a2826;
-      --gold-accent: #c8a96e;
-      --gold-muted: #8f7749;
-      --text-primary: #eae6df;
-      --text-secondary: #a8a298;
+      --bg-color: #ffffff;
+      --surface-color: #faf9f6;
+      --border-color: #dcd6ca;
+      --gold-accent: #8c6b2d;
+      --gold-muted: #b09156;
+      --text-primary: #141414;
+      --text-secondary: #4a4742;
       --font-display: 'Cinzel', serif;
       --font-serif: 'Cormorant Garamond', Georgia, serif;
       --font-sans: 'Inter', sans-serif;
@@ -32,55 +32,57 @@
       background-color: var(--bg-color);
       color: var(--text-primary);
       font-family: var(--font-serif);
-      font-size: 1.25rem;
-      line-height: 1.8;
+      font-size: 1.22rem;
+      line-height: 1.75;
       -webkit-font-smoothing: antialiased;
     }
 
     .container {
-      max-width: 820px;
+      max-width: 780px;
       margin: 0 auto;
-      padding: 4rem 1.5rem 6rem;
+      padding: 3.5rem 2rem 5rem;
     }
 
     /* En-tête éditorial */
     header {
       text-align: center;
-      padding-bottom: 3.5rem;
-      border-bottom: 1px solid var(--border-color);
-      margin-bottom: 4rem;
+      padding-bottom: 2.5rem;
+      border-bottom: 1.5px solid var(--border-color);
+      margin-bottom: 3rem;
     }
 
     .brand-tag {
       font-family: var(--font-sans);
       font-size: 0.75rem;
+      font-weight: 600;
       letter-spacing: 0.25em;
       text-transform: uppercase;
       color: var(--gold-accent);
-      margin-bottom: 1rem;
+      margin-bottom: 0.75rem;
       display: block;
     }
 
     h1 {
       font-family: var(--font-display);
-      font-size: clamp(2rem, 5vw, 3.2rem);
+      font-size: clamp(1.9rem, 4.5vw, 2.8rem);
       font-weight: 700;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.05em;
       line-height: 1.2;
-      color: #ffffff;
+      color: #000000;
       margin-bottom: 0.75rem;
     }
 
     .edition-badge {
       display: inline-block;
       font-family: var(--font-sans);
-      font-size: 0.8rem;
+      font-size: 0.75rem;
+      font-weight: 600;
       letter-spacing: 0.15em;
       text-transform: uppercase;
       color: var(--gold-accent);
-      border: 1px solid var(--gold-muted);
-      padding: 0.35rem 1rem;
-      margin: 0.75rem 0 1.5rem;
+      border: 1px solid var(--gold-accent);
+      padding: 0.3rem 0.9rem;
+      margin: 0.5rem 0 1.25rem;
     }
 
     .author-meta {
@@ -94,41 +96,42 @@
     nav.toc {
       background-color: var(--surface-color);
       border: 1px solid var(--border-color);
-      padding: 1.75rem 2rem;
-      margin-bottom: 4.5rem;
+      padding: 1.5rem 1.75rem;
+      margin-bottom: 3.5rem;
     }
 
     nav.toc h2 {
       font-family: var(--font-sans);
       font-size: 0.75rem;
+      font-weight: 600;
       text-transform: uppercase;
       letter-spacing: 0.2em;
       color: var(--gold-accent);
-      margin-bottom: 1rem;
+      margin-bottom: 0.85rem;
     }
 
     nav.toc ul {
       list-style: none;
       display: grid;
-      gap: 0.6rem;
+      gap: 0.5rem;
     }
 
     nav.toc a {
       color: var(--text-primary);
       text-decoration: none;
       font-family: var(--font-sans);
-      font-size: 0.9rem;
-      transition: color 0.2s ease;
+      font-size: 0.88rem;
     }
 
     nav.toc a:hover {
       color: var(--gold-accent);
+      text-decoration: underline;
     }
 
     /* Sections & Chapitres */
     section.chapter {
-      margin-bottom: 5rem;
-      padding-bottom: 4rem;
+      margin-bottom: 4rem;
+      padding-bottom: 3rem;
       border-bottom: 1px solid var(--border-color);
     }
 
@@ -138,34 +141,35 @@
 
     .chapter-label {
       font-family: var(--font-sans);
-      font-size: 0.75rem;
+      font-size: 0.72rem;
+      font-weight: 600;
       letter-spacing: 0.2em;
       text-transform: uppercase;
       color: var(--gold-accent);
       display: block;
-      margin-bottom: 0.5rem;
+      margin-bottom: 0.4rem;
     }
 
     h2.chapter-title {
       font-family: var(--font-display);
-      font-size: clamp(1.4rem, 3.5vw, 2rem);
-      color: #ffffff;
-      letter-spacing: 0.04em;
+      font-size: clamp(1.35rem, 3.2vw, 1.85rem);
+      color: #000000;
+      letter-spacing: 0.03em;
       margin-bottom: 1.5rem;
       line-height: 1.3;
     }
 
     .epigraph {
       font-style: italic;
-      font-size: 1.35rem;
+      font-size: 1.28rem;
       color: var(--gold-accent);
-      border-left: 2px solid var(--gold-accent);
-      padding-left: 1.25rem;
-      margin: 1.5rem 0 2.5rem;
+      border-left: 2.5px solid var(--gold-accent);
+      padding-left: 1.15rem;
+      margin: 1.25rem 0 2rem;
     }
 
     p {
-      margin-bottom: 1.5rem;
+      margin-bottom: 1.35rem;
       text-align: justify;
       hyphens: auto;
     }
@@ -174,57 +178,87 @@
     .lexicon-list {
       list-style: none;
       display: grid;
-      gap: 1.25rem;
-      margin-top: 1.5rem;
+      gap: 1rem;
+      margin-top: 1.25rem;
     }
 
     .lexicon-item {
       background-color: var(--surface-color);
       border-left: 3px solid var(--gold-accent);
-      padding: 1.25rem 1.5rem;
+      padding: 1rem 1.35rem;
     }
 
     .lexicon-term {
       font-weight: 600;
       color: var(--gold-accent);
-      font-size: 1.3rem;
+      font-size: 1.25rem;
       display: block;
-      margin-bottom: 0.35rem;
+      margin-bottom: 0.25rem;
     }
 
     /* Mentions légales & Pied de page */
     .colophon {
       background-color: var(--surface-color);
       border: 1px solid var(--border-color);
-      padding: 2rem;
-      margin-top: 3rem;
+      padding: 1.75rem;
+      margin-top: 2.5rem;
       font-family: var(--font-sans);
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       color: var(--text-secondary);
-      line-height: 1.7;
+      line-height: 1.65;
     }
 
     .colophon h3 {
       font-family: var(--font-display);
-      font-size: 1rem;
+      font-size: 0.95rem;
       color: var(--gold-accent);
       letter-spacing: 0.1em;
-      margin-bottom: 1rem;
+      margin-bottom: 0.85rem;
       text-transform: uppercase;
     }
 
     .seal {
       text-align: center;
-      margin-top: 4rem;
+      margin-top: 3rem;
       font-family: var(--font-display);
-      font-size: 0.95rem;
+      font-size: 0.9rem;
+      font-weight: 700;
       letter-spacing: 0.35em;
       color: var(--gold-accent);
     }
 
+    /* Optimisation impression & Export PDF */
+    @media print {
+      body {
+        background: #ffffff !important;
+        color: #000000 !important;
+        font-size: 11.5pt;
+      }
+      .container {
+        max-width: 100%;
+        padding: 0;
+      }
+      nav.toc {
+        display: none;
+      }
+      section.chapter {
+        page-break-before: always;
+        border-bottom: none;
+        margin-bottom: 0;
+        padding-bottom: 0;
+      }
+      section.chapter:first-of-type {
+        page-break-before: auto;
+      }
+      .lexicon-item, .colophon {
+        background-color: #ffffff !important;
+        border-color: #cccccc !important;
+      }
+    }
+
     @media (max-width: 600px) {
       .container {
-        padding: 2.5rem 1.25rem 4rem;
+        padding: 2rem 1.25rem 3.5rem;
       }
       p {
         text-align: left;
@@ -271,7 +305,7 @@
       <p>Mais le point de rupture a commencé par un détail banal devant l’ascenseur. Les portes s’ouvrent, je sors, nos épaules se cognent. Un choc sec, un arrêt net. Personne ne s’excuse, personne ne recule.</p>
 
       <p>L’affaire ne s’est pas arrêtée au palier. Quelques minutes après ce face-à-face muet, je suis monté au 18<sup>e</sup> étage, dans un appartement du quartier fréquenté par des aînés que nous avions en commun. Je venais à peine de m’asseoir dans la salle à manger que la sonnette a retenti. La porte s’ouvre : c’est lui. Il entre dans la pièce sans un mot, son fusil à pompe entre les mains, et commence à y glisser des cartouches une à une, lentement, ostensiblement, sous les yeux de tous.</p>
-
+      
       <p>Je reste assis. À l’intérieur, la tension est brûlante — je ne connais pas encore ses véritables intentions. Vient-il pour m’intimider&nbsp;? Pour me faire peur, me menacer, m’arracher cette soumission qu’il obtient des autres&nbsp;? Tout ce dont je suis certain à cette seconde précise, c’est que je n’ai pas l’instinct de démordre. Bien au contraire : contre toute attente, même de ma propre part, ma voix s’élève dans le silence de la pièce. Je le regarde droit dans les yeux et lui demande s’il pense être le seul à connaître les armes, lui rappelant que n’importe qui peut en avoir une.</p>
 
       <p>Il continue d’enclencher ses cartouches, le regard planté dans le mien. Voyant la pression monter jusqu’au point de rupture, l’ami avec qui j’étais monté finit par intervenir d’une voix ferme : ce n’était pas ici que nous devions régler nos affaires, ni plus ni moins. L’individu semble entendre raison. Il me fixe encore de longues secondes, sans ciller, puis tourne les talons et quitte l’appartement.</p>
@@ -321,6 +355,7 @@
       <p>Avec le recul, une vérité s’est imposée : nous avions cette fenêtre de revendications grand ouverte sur la rue, nombreux en arboraient l’allure, le style et le phrasé — mais très peu en faisaient réellement partie. Car la rue ne repose ni sur un look, ni sur un visuel, ni sur des rimes : la rue est un état d’esprit, une manière de vivre, un sceau gravé dans les entrailles. Et c’est uniquement selon ce que tu encaisses en silence que l’on mesure si une charge est trop lourde pour ton estomac. Au fond, une seule question subsiste : qui, parmi les membres de ce collectif, s’est vraiment soucié du groupe au-delà de son propre intérêt&nbsp;?</p>
 
       <p>Cette exigence de loyauté envers les miens ne m’a jamais quitté. En fin juillet 2018, alors que la Guadeloupe gronde sous un mot d’ordre qui résonne au fond de mes tripes — «&nbsp;Nou anrajé, nou an kolè&nbsp;» (nous sommes enragés, nous sommes en colère) —, je décide de prendre l’avion pour rejoindre les manifestations.</p>
+
       <p>Mais le jour même de la finale de la Coupe du monde de football, mon départ vire au parcours du combattant. On dit généralement «&nbsp;jamais deux sans trois&nbsp;»&nbsp;; ce jour-là, j’ai reçu plus de cinq avertissements successifs, comme autant de signaux d’un risque à me retrouver sur place. Première tentative d’embarquement : bagages à main rangés, attachés sur nos sièges, débarquement d’urgence avant même le décollage pour problème technique. Deuxième tentative : nous décollons enfin et approchons des côtes bretonnes lorsque l’écran de bord affiche le demi-tour vers Paris pour une nouvelle avarie. Pour un vol prévu à 16&nbsp;h&nbsp;00, j’étais encore bloqué à l’aéroport passé 19&nbsp;h&nbsp;30.</p>
 
       <p>Conduit vers des hôtels pour les voyageurs venus de province, je suis resté bloqué quatre jours entiers sans la moindre prise en charge de mon handicap. Je garde encore les vidéos où je me filmais en sueur, marchant d’un hôtel à l’autre avec mes deux jambes en sang à cause du frottement de mes attelles releveuses. J’avais raté la majeure partie des dates de rassemblement, mon corps saignait, mais je suis parti quand même.</p>
@@ -352,14 +387,14 @@
     <!-- MENTIONS LÉGALES -->
     <footer id="mentions-legales" class="colophon">
       <h3>Mentions légales d'édition</h3>
-      <p>
+      <p style="text-align: left;">
         <strong>La Maison Alive</strong> n'est pas encore une simple maison de création.<br>
         <strong>Éditeur :</strong> EI Julien BEAUPERE — Éditions de La Maison Alive<br>
         <strong>Dépôt légal :</strong> 1<sup>er</sup> trimestre 2027<br>
         <strong>ISBN :</strong> [À compléter après demande gratuite auprès de l'AFNIL]<br>
         Achevé d'imprimer en France — Loi n°&nbsp;49-956 du 16 juillet 1949
       </p>
-      <p style="margin-bottom: 0;">
+      <p style="margin-bottom: 0; text-align: left;">
         Texte mis à jour et sécurisé juridiquement conformément à la loi du 29 juillet 1881 et à l'article 9 du Code civil.
       </p>
     </footer>
@@ -369,6 +404,5 @@
 
 </body>
 </html>
-
 
 
