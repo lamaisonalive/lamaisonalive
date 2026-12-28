@@ -23,42 +23,200 @@
 
   <main>
 
-    <!-- PÔLE 0 : LES ÉDITIONS -->
-    <section id="editions" class="section-pole">
-      <div class="pole-header">
-        <span class="pole-badge">Éditions de la Maison Alive • RemoRR SK</span>
-        <h2>Je suis Alive. Et vous ?</h2>
-        <p>Hommage aux Trois Tours Gabarre de Lauricisque (1972 — 2021). La victoire de l'esprit sur l'adversité.</p>
+   <!-- SECTION : LES ÉDITIONS OFFICIELLES (MISE À JOUR CHARTE & CONTENU DÉC. 2026) -->
+<style>
+  .lma-editions-section {
+    background-color: #0A0A0A;
+    color: #F8F6F0;
+    padding: 4rem 1.5rem;
+    font-family: 'Montserrat', sans-serif;
+  }
+  .lma-editions-header {
+    text-align: center;
+    max-width: 780px;
+    margin: 0 auto 3rem auto;
+  }
+  .lma-editions-header h2 {
+    font-family: 'Cinzel', serif;
+    color: #D4AF37;
+    font-size: 2rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    margin-bottom: 0.75rem;
+  }
+  .lma-editions-header p {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    color: #F3E5AB;
+    font-size: 1.25rem;
+  }
+  .lma-editions-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    gap: 2rem;
+    max-width: 1140px;
+    margin: 0 auto;
+  }
+  .lma-edition-card {
+    background-color: #161616;
+    border: 1px solid rgba(212, 175, 55, 0.35);
+    padding: 2.25rem 1.75rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: transform 0.3s ease, border-color 0.3s ease;
+  }
+  .lma-edition-card:hover {
+    transform: translateY(-4px);
+    border-color: #D4AF37;
+  }
+  /* Accent noble Édition Collector : Or Royal + Bordeaux Lie-de-Vin */
+  .lma-edition-card.collector {
+    background: linear-gradient(180deg, #1A0D10 0%, #161616 45%, #0A0A0A 100%);
+    border: 1.5px solid #D4AF37;
+    box-shadow: 0 12px 35px rgba(90, 26, 38, 0.25);
+  }
+  .lma-badge {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    padding: 0.35rem 0.85rem;
+    margin-bottom: 1.25rem;
+    align-self: flex-start;
+  }
+  .lma-badge.collector-badge {
+    background-color: #5A1A26;
+    color: #F3E5AB;
+    border: 1px solid #D4AF37;
+  }
+  .lma-badge.standard-badge {
+    background-color: #0A0A0A;
+    color: #F3E5AB;
+    border: 1px solid rgba(243, 229, 171, 0.4);
+  }
+  .lma-badge.ebook-badge {
+    background-color: #0A0A0A;
+    color: #D4AF37;
+    border: 1px solid rgba(212, 175, 55, 0.4);
+  }
+  .lma-edition-title {
+    font-family: 'Cinzel', serif;
+    color: #F8F6F0;
+    font-size: 1.45rem;
+    letter-spacing: 0.06em;
+    margin: 0 0 0.4rem 0;
+  }
+  .lma-edition-subtitle {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    color: #F3E5AB;
+    font-size: 1.08rem;
+    margin: 0 0 1.25rem 0;
+  }
+  .lma-edition-price {
+    font-family: 'Cinzel', serif;
+    color: #D4AF37;
+    font-size: 1.85rem;
+    font-weight: 700;
+    margin: 0 0 1.25rem 0;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid rgba(212, 175, 55, 0.22);
+  }
+  .lma-edition-desc {
+    color: #F8F6F0;
+    font-size: 0.92rem;
+    line-height: 1.65;
+    margin-bottom: 1.75rem;
+    opacity: 0.92;
+  }
+  .lma-edition-desc strong {
+    color: #F3E5AB;
+    font-weight: 600;
+  }
+  .lma-edition-btn {
+    display: block;
+    text-align: center;
+    padding: 0.9rem 1.2rem;
+    font-family: 'Cinzel', serif;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: all 0.3s ease;
+  }
+  .lma-edition-btn.primary {
+    background-color: #D4AF37;
+    color: #0A0A0A;
+    border: 1px solid #D4AF37;
+  }
+  .lma-edition-btn.primary:hover {
+    background-color: #F3E5AB;
+    border-color: #F3E5AB;
+  }
+  .lma-edition-btn.secondary {
+    background-color: transparent;
+    color: #D4AF37;
+    border: 1px solid #D4AF37;
+  }
+  .lma-edition-btn.secondary:hover {
+    background-color: rgba(212, 175, 55, 0.12);
+    color: #F3E5AB;
+  }
+</style>
+
+<section id="editions" class="lma-editions-section">
+  <div class="lma-editions-header">
+    <h2>Les Éditions Officielles</h2>
+    <p>« Je suis Alive. Et vous ? » — L’œuvre fondatrice de RemoRR SK</p>
+  </div>
+
+  <div class="lma-editions-grid">
+    <!-- 1. ÉDITION COLLECTOR -->
+    <article class="lma-edition-card collector">
+      <div>
+        <span class="lma-badge collector-badge">Pièce de Collection</span>
+        <h3 class="lma-edition-title">Édition Collector</h3>
+        <p class="lma-edition-subtitle">Couverture Rigide • Le Récit Intégral Augmenté &amp; Postface Exclusive</p>
+        <div class="lma-edition-price">45,00 €</div>
+        <p class="lma-edition-desc">
+          Ouvrage relié grand format A5 à couverture rigide mate, imprimé sur papier supérieur blanc couché. Réunit les <strong>5 Actes et 14 Chapitres</strong> du récit autobiographique intégral de RemoRR SK — de Lauricisque et l’hommage historique aux <em>Trois Tours Gabarre (1972–2021)</em> jusqu’à l’impact du 1er mai 2007, seize années de combat silencieux contre le syndrome de la queue de cheval et la naissance de <em>La Maison Alive</em>. Inclut en exclusivité la <strong>Postface Collector (<em>Le Code San Kombin’</em>)</strong>, les <strong>Interludes poétiques inédits</strong>, la <strong>Charte esthétique</strong>, la <strong>Chronologie</strong>, le <strong>Lexique créole guadeloupéen</strong> et les pages dédiées du <strong>Carnet de Résilience</strong>.
+        </p>
       </div>
+      <a href="#LIEN_STRIPE_COLLECTOR" class="lma-edition-btn primary">Acquérir l’Édition Collector</a>
+    </article>
 
-      <div class="grille-produits">
-        <article class="carte-produit">
-          <img src="assets/images/produits/livre-collector.jpg" alt="Je suis Alive. Et vous ? — Édition Collector">
-          <span class="tag-collection">Pièce de Collection</span>
-          <h3>Édition Collector</h3>
-          <p class="description">Ouvrage relié à la finition mate veloutée sur papier d'art, réunissant le récit intégral et la mémoire gravée des Trois Tours Gabarre de Lauricisque. Une pièce de collection bâtie pour traverser le temps.</p>
-          <p class="prix">45,00 €</p>
-          <a href="LIEN_STRIPE_COLLECTOR" class="btn-commander">Commander</a>
-        </article>
-
-        <article class="carte-produit">
-          <img src="assets/images/produits/livre-standard.jpg" alt="Je suis Alive. Et vous ? — Édition Standard">
-          <span class="tag-collection">Édition Grand Public</span>
-          <h3>Édition Standard</h3>
-          <p class="description">Format broché soigné, pensé pour accompagner chaque lecture au quotidien, enrichi d'une chronologie complète et d'un lexique créole authentique.</p>
-          <p class="prix">18,90 €</p>
-          <a href="LIEN_STRIPE_STANDARD" class="btn-commander">Commander</a>
-        </article>
-
-        <article class="carte-produit">
-          <img src="assets/images/produits/livre-numerique.jpg" alt="Je suis Alive. Et vous ? — Édition Numérique">
-          <span class="tag-collection">Édition Numérique Mémorielle</span>
-          <h3>Édition Numérique (PDF)</h3>
-          <p class="description">L'œuvre intégrale au format digital interactif, augmentée de trois chapitres inédits pour prolonger l'expérience où que vous soyez.</p>
-          <p class="prix">8,99 €</p>
-          <a href="LIEN_STRIPE_NUMERIQUE" class="btn-commander">Télécharger</a>
-        </article>
+    <!-- 2. ÉDITION STANDARD -->
+    <article class="lma-edition-card">
+      <div>
+        <span class="lma-badge standard-badge">Édition Grand Public</span>
+        <h3 class="lma-edition-title">Édition Standard</h3>
+        <p class="lma-edition-subtitle">Format Broché Souple A5 • Le Récit Intégral</p>
+        <div class="lma-edition-price">18,90 €</div>
+        <p class="lma-edition-desc">
+          Format broché souple A5 à finition mate soignée. L’intégralité des <strong>5 Actes et 14 Chapitres</strong> du témoignage de RemoRR SK — du 1er mai 2007 à la reconquête de soi — accompagnée de l’hommage historique aux <em>Trois Tours Gabarre</em>, de la <strong>Chronologie (1985–2026)</strong> et du <strong>Lexique créole guadeloupéen</strong>.
+        </p>
       </div>
+      <a href="#LIEN_STRIPE_STANDARD" class="lma-edition-btn secondary">Acquérir l’Édition Standard</a>
+    </article>
+
+    <!-- 3. ÉDITION NUMÉRIQUE MÉMORIELLE -->
+    <article class="lma-edition-card">
+      <div>
+        <span class="lma-badge ebook-badge">Édition Numérique Mémorielle</span>
+        <h3 class="lma-edition-title">Je suis Alive. Et vous ?</h3>
+        <p class="lma-edition-subtitle">Format Numérique Interactif • E-Book PDF</p>
+        <div class="lma-edition-price">8,99 €</div>
+        <p class="lma-edition-desc">
+          L’intégralité du récit au format PDF haute définition, doté d’un <strong>sommaire interactif cliquable</strong>, du <strong>Lexique créole guadeloupéen</strong> et enrichi de <strong>3 textes inédits</strong> réservés à l’édition numérique.
+        </p>
+      </div>
+       <a href="#LIEN_STRIPE_EBOOK" class="lma-edition-btn secondary">Télécharger l’Édition Numérique</a>
+    </article>
+  </div>
+</section>
     </section>
 
     <!-- PÔLE 2 : SENTEURS & SOINS — L'ARMURE D'OR -->
