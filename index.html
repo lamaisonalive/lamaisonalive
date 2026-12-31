@@ -383,7 +383,118 @@
       margin-bottom: 28px;
     }
 
-    #form-vip {
+       #form-vip {
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
+      gap: 12px;
+      max-width: 500px;
+      margin: 0 auto;
+    }
+    #form-vip input[type="email"] {
+      flex: 1 1 250px;
+      padding: 14px 16px;
+      background: #0A0A0A;
+      border: 1px solid #D4AF37;
+      color: #F8F6F0;
+    }
+    #form-vip button {
+      padding: 14px 26px;
+      background: #D4AF37;
+      color: #0A0A0A;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+    }
+    .vip-rgpd { width: 100%; margin-top: 10px; font-size: 11px; color: #A0A0A0; }
+    #vip-merci { display: none; padding: 18px 8px; }
+    .reveal { opacity: 0; transform: translateY(20px); transition: 0.7s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+  </style>
+</head>
+<body>
+  <div class="outer-frame">
+    <div class="inner-frame">
+      <p class="brand-header">Éditions de la Maison Alive</p>
+      <div class="monogram-box">
+        <svg viewBox="0 0 120 120" xmlns="http://w3.org">
+          <circle cx="60" cy="60" r="56" fill="none" stroke="#D4AF37" stroke-width="1.5"/>
+          <polygon points="56,22 30,96 42,96 60,42" fill="#4A4E54"/>
+          <polygon points="43,72 77,72 75,78 41,78" fill="#D4AF37"/>
+          <polygon points="60,22 64,22 90,96 76,96 58,42" fill="#D4AF37"/>
+          <line x1="25" y1="88" x2="95" y2="30" stroke="#F8F6F0" stroke-width="1.5"/>
+        </svg>
+      </div>
+      <h1>JE SUIS ALIVE.</h1>
+      <p class="subtitle">Et vous ?</p>
+      <p class="tagline">Mes cicatrices sont mon armure.</p>
+      <p class="motto">RemoRR SK — San kombin' Doubout'Dèyè Ça</p>
+      <div class="divider"></div>
+      <section class="story-section reveal">
+        <p><span class="highlight-gold">1er mai 2007, Lauricisque.</span> À 21 ans, RemoRR SK s'interpose face à un fusil à pompe pour sauver son ami et survit à une blessure jugée irréversible.</p>
+        <p>Après seize ans de combat contre le syndrome de la queue de cheval et son parcours de père debout, il transforme ses cicatrices en philosophie de vie.</p>
+      </section>
+
+      <section class="memorial-box reveal">
+        <p class="memorial-title">Mémoire • 1972 — 2021</p>
+        <h2>Hommage aux Trois Tours Gabarre</h2>
+        <p>Érigées entre 1972 et 1975 à Pointe-à-Pitre et démolies entre 2019 et 2021, ces trois tours de dix-neuf étages demeurent vivantes dans ce récit.</p>
+      </section>
+      <section id="editions" class="editions-grid reveal">
+        <article class="edition-card featured">
+          <span class="badge">Tirage Limité • 50 ex.</span>
+          <h3>Édition Collector</h3>
+          <p class="price">45,00 €</p>
+          <p class="edition-desc">Relié rigide A5 (64 p.), signé, postface, 3 Mots d'Histoire, lexique et carnet (4 p.).</p>
+          <a href="#cercle-prive" class="btn btn-primary">Accès Prioritaire</a>
+        </article>
+        <article class="edition-card">
+          <span class="badge">Édition Grand Public</span>
+          <h3>Édition Standard</h3>
+          <p class="price">18,90 €</p>
+          <p class="edition-desc">Broché souple A5 (61 p.), récit complet, chronologie, lexique et carnet (3 p.).</p>
+          <a href="#cercle-prive" class="btn">Accès Prioritaire</a>
+        </article>
+        <article class="edition-card">
+          <span class="badge">Format Numérique</span>
+          <h3>E-Book Interactif</h3>
+          <p class="price">8,99 €</p>
+          <p class="edition-desc">PDF HD (65 p.), 4 photos d'archives, 4 textes inédits et lexique créole.</p>
+          <a href="#cercle-prive" class="btn">Bientôt Disponible</a>
+        </article>
+      </section>
+
+      <section id="cercle-prive" class="vip-box reveal">
+        <p class="vip-eyebrow">Cercle Privé • 2027</p>
+        <h2>Accès Prioritaire</h2>
+        <p id="vip-intro">Recevez votre invitation privée dès l'ouverture officielle.</p>
+        <form id="form-vip" action="https://formspree.io" method="POST">
+          <input type="email" name="email" required placeholder="Votre e-mail...">
+          <button type="submit">Rejoindre</button>
+          <label class="vip-rgpd"><input type="checkbox" required> J'accepte la <a href="confidentialite.html">politique de confidentialité</a>.</label>
+        </form>
+        <div id="vip-merci"><p>Bienvenue dans le Cercle.</p></div>
+      </section>
+
+      <footer class="footer">
+        <p><strong>LA MAISON ALIVE</strong> — contact@lamaisonalive.com</p>
+        <div class="footer-links">
+          <a href="mentions-legales.html">Mentions Légales</a>
+          <a href="cgv.html">CGV</a>
+          <a href="confidentialite.html">Confidentialité</a>
+        </div>
+        <p>© 2026 RemoRR SK — Tous droits réservés.</p>
+      </footer>
+    </div>
+  </div>
+  <script>
+    document.querySelectorAll('.reveal').forEach(el => new IntersectionObserver(e => e.forEach(i => i.isIntersecting && el.classList.add('visible'))).observe(el));
+    document.getElementById('form-vip').addEventListener('submit', async e => {
+      e.preventDefault();
+      const r = await fetch(e.target.action, { method: 'POST', body: new FormData(e.target), headers: { 'Accept': 'application/json' } });
+      if (r.ok) { e.target.style.display = 'none'; document.getElementById('vip-merci').style.display = 'block'; }
+    });
+  </script>
+</body>
+</html>
+
