@@ -1,555 +1,389 @@
 <!DOCTYPE html>
 <html lang="fr">
-<style>
-  .lma-editions-section {
-    background-color: #0A0A0A;
-    color: #F8F6F0;
-    padding: 4rem 1.5rem;
-    font-family: 'Montserrat', sans-serif;
-  }
-  .lma-editions-header {
-    text-align: center;
-    max-width: 780px;
-    margin: 0 auto 3rem auto;
-  }
-  .lma-editions-header h2 {
-    font-family: 'Cinzel', serif;
-    color: #D4AF37;
-    font-size: 2rem;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    margin-bottom: 0.75rem;
-  }
-  .lma-editions-header p {
-    font-family: 'Cormorant Garamond', serif;
-    font-style: italic;
-    color: #F3E5AB;
-    font-size: 1.25rem;
-  }
-  .lma-editions-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-    gap: 2rem;
-    max-width: 1140px;
-    margin: 0 auto;
-  }
-  .lma-edition-card {
-    background-color: #161616;
-    border: 1px solid rgba(212, 175, 55, 0.35);
-    padding: 2.25rem 1.75rem;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    transition: transform 0.3s ease, border-color 0.3s ease;
-  }
-  .lma-edition-card:hover {
-    transform: translateY(-4px);
-    border-color: #D4AF37;
-  }
-  /* Accent noble Édition Collector : Or Royal + Bordeaux Lie-de-Vin */
-  .lma-edition-card.collector {
-    background: linear-gradient(180deg, #1A0D10 0%, #161616 45%, #0A0A0A 100%);
-    border: 1.5px solid #D4AF37;
-    box-shadow: 0 12px 35px rgba(90, 26, 38, 0.25);
-  }
-  .lma-badge {
-    display: inline-block;
-    font-size: 0.72rem;
-    font-weight: 600;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    padding: 0.35rem 0.85rem;
-    margin-bottom: 1.25rem;
-    align-self: flex-start;
-  }
-  .lma-badge.collector-badge {
-    background-color: #5A1A26;
-    color: #F3E5AB;
-    border: 1px solid #D4AF37;
-  }
-  .lma-badge.standard-badge {
-    background-color: #0A0A0A;
-    color: #F3E5AB;
-    border: 1px solid rgba(243, 229, 171, 0.4);
-  }
-  .lma-badge.ebook-badge {
-    background-color: #0A0A0A;
-    color: #D4AF37;
-    border: 1px solid rgba(212, 175, 55, 0.4);
-  }
-  .lma-edition-title {
-    font-family: 'Cinzel', serif;
-    color: #F8F6F0;
-    font-size: 1.45rem;
-    letter-spacing: 0.06em;
-    margin: 0 0 0.4rem 0;
-  }
-  .lma-edition-subtitle {
-    font-family: 'Cormorant Garamond', serif;
-    font-style: italic;
-    color: #F3E5AB;
-    font-size: 1.08rem;
-    margin: 0 0 1.25rem 0;
-  }
-  .lma-edition-price {
-    font-family: 'Cinzel', serif;
-    color: #D4AF37;
-    font-size: 1.85rem;
-    font-weight: 700;
-    margin: 0 0 1.25rem 0;
-    padding-bottom: 1rem;
-    border-bottom: 1px solid rgba(212, 175, 55, 0.22);
-  }
-  .lma-edition-desc {
-    color: #F8F6F0;
-    font-size: 0.92rem;
-    line-height: 1.65;
-    margin-bottom: 1.75rem;
-    opacity: 0.92;
-  }
-  .lma-edition-desc strong {
-    color: #F3E5AB;
-    font-weight: 600;
-  }
-  .lma-edition-btn {
-    display: block;
-    text-align: center;
-    padding: 0.9rem 1.2rem;
-    font-family: 'Cinzel', serif;
-    font-size: 0.85rem;
-    font-weight: 600;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    text-decoration: none;
-    transition: all 0.3s ease;
-  }
-  .lma-edition-btn.primary {
-    background-color: #D4AF37;
-    color: #0A0A0A;
-    border: 1px solid #D4AF37;
-  }
-  .lma-edition-btn.primary:hover {
-    background-color: #F3E5AB;
-    border-color: #F3E5AB;
-  }
-  .lma-edition-btn.secondary {
-    background-color: transparent;
-    color: #D4AF37;
-    border: 1px solid #D4AF37;
-  }
-  .lma-edition-btn.secondary:hover {
-    background-color: rgba(212, 175, 55, 0.12);
-    color: #F3E5AB;
-  }
-</style>
-  <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>LA MAISON ALIVE — RemoRR SK | Je suis Alive. Et vous ?</title>
-<style>
-  :root {
-    --anthracite: #1E2023;
-    --anthracite-card: #26292D;
-    --gold: #C59B48;
-    --gold-light: #DFBD74;
-    --gold-dark: #9E7328;
-    --ivory: #F4F1EA;
-    --muted: #A6A39D;
-  }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body {
-    background-color: var(--anthracite);
-    color: var(--ivory);
-    font-family: 'Georgia', 'Times New Roman', serif;
-    line-height: 1.75;
-    padding: 20px;
-  }
-  .outer-frame {
-    max-width: 960px;
-    margin: 0 auto;
-    border: 2px solid var(--gold);
-    padding: 8px;
-  }
-  .inner-frame {
-    border: 1px solid rgba(197, 155, 72, 0.45);
-    padding: 50px 30px;
-    text-align: center;
-  }
-  .brand-header {
-    font-family: 'Helvetica Neue', Arial, sans-serif;
-    font-size: 12px;
-    letter-spacing: 6px;
-    text-transform: uppercase;
-    color: var(--gold);
-    margin-bottom: 30px;
-  }
-  .monogram-box {
-    width: 110px;
-    height: 110px;
-    margin: 0 auto 30px;
-  }
-  h1 {
-    font-size: 42px;
-    font-weight: normal;
-    letter-spacing: 3px;
-    color: var(--ivory);
-    margin-bottom: 8px;
-  }
-  .subtitle {
-    font-size: 26px;
-    font-style: italic;
-    color: var(--gold-light);
-    margin-bottom: 24px;
-  }
-  .tagline {
-    font-family: 'Helvetica Neue', Arial, sans-serif;
-    font-size: 13px;
-    letter-spacing: 3px;
-    text-transform: uppercase;
-    color: var(--muted);
-    margin-bottom: 18px;
-  }
-  .motto {
-    font-size: 15px;
-    font-style: italic;
-    color: var(--gold);
-    margin-bottom: 40px;
-  }
-  .divider {
-    width: 80px;
-    height: 1px;
-    background: var(--gold);
-    margin: 40px auto;
-  }
-  .story-section {
-    max-width: 720px;
-    margin: 0 auto;
-    text-align: left;
-    font-size: 16.5px;
-    color: #E5E2DC;
-  }
-  .story-section p {
-    margin-bottom: 18px;
-  }
-  .highlight-gold {
-    color: var(--gold-light);
-    font-weight: bold;
-  }
-  .memorial-box {
-    max-width: 720px;
-    margin: 45px auto;
-    background: var(--anthracite-card);
-    border-left: 3px solid var(--gold);
-    border-right: 1px solid rgba(197, 155, 72, 0.25);
-    border-top: 1px solid rgba(197, 155, 72, 0.25);
-    border-bottom: 1px solid rgba(197, 155, 72, 0.25);
-    padding: 28px 26px;
-    text-align: left;
-  }
-  .memorial-title {
-    font-family: 'Helvetica Neue', Arial, sans-serif;
-    font-size: 11px;
-    letter-spacing: 3px;
-    text-transform: uppercase;
-    color: var(--gold);
-    margin-bottom: 10px;
-  }
-  .memorial-box h2 {
-    font-size: 22px;
-    font-weight: normal;
-    color: var(--ivory);
-    margin-bottom: 14px;
-  }
-  .memorial-box p {
-    font-size: 15px;
-    color: #D2CFC8;
-    margin-bottom: 10px;
-  }
-  .editions-title {
-    font-family: 'Helvetica Neue', Arial, sans-serif;
-    font-size: 13px;
-    letter-spacing: 4px;
-    text-transform: uppercase;
-    color: var(--gold);
-    margin: 50px 0 30px;
-  }
-  .editions-grid {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 22px;
-    justify-content: center;
-    max-width: 860px;
-    margin: 0 auto;
-  }
-  .edition-card {
-    background: var(--anthracite-card);
-    border: 1px solid rgba(197, 155, 72, 0.4);
-    padding: 28px 22px;
-    flex: 1 1 250px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    text-align: center;
-  }
-  .edition-card.featured {
-    border: 2px solid var(--gold);
-  }
-  .badge {
-    font-family: 'Helvetica Neue', Arial, sans-serif;
-    font-size: 10px;
-    letter-spacing: 2.5px;
-    text-transform: uppercase;
-    color: var(--gold);
-    margin-bottom: 10px;
-  }
-  .edition-card h3 {
-    font-size: 20px;
-    font-weight: normal;
-    margin-bottom: 8px;
-  }
-  .cover-tag {
-    font-family: 'Helvetica Neue', Arial, sans-serif;
-    font-size: 11px;
-    color: var(--gold-light);
-    font-style: italic;
-    margin-bottom: 14px;
-  }
-  .price {
-    font-size: 28px;
-    color: var(--gold);
-    margin: 12px 0 16px;
-  }
-  .edition-desc {
-    font-size: 14px;
-    color: var(--muted);
-    margin-bottom: 24px;
-  }
-  .btn {
-    display: inline-block;
-    padding: 13px 20px;
-    font-family: 'Helvetica Neue', Arial, sans-serif;
-    font-size: 11px;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    text-decoration: none;
-    border: 1px solid var(--gold);
-    color: var(--gold-light);
-    transition: all 0.25s ease;
-  }
-  .btn-primary {
-    background: var(--gold);
-    color: var(--anthracite);
-    font-weight: bold;
-  }
-  .btn:hover {
-    background: var(--gold-light);
-    color: var(--anthracite);
-  }
-  .footer {
-    margin-top: 60px;
-    padding-top: 30px;
-    border-top: 1px solid rgba(197, 155, 72, 0.3);
-    font-family: 'Helvetica Neue', Arial, sans-serif;
-    font-size: 12px;
-    color: var(--muted);
-  }
-  .footer-links {
-    margin: 16px 0;
-  }
-  .footer-links a {
-    color: var(--gold-light);
-    text-decoration: none;
-    margin: 0 12px;
-    letter-spacing: 1px;
-  }
-  @media (max-width: 600px) {
-    .inner-frame { padding: 32px 16px; }
-    h1 { font-size: 30px; }
-    .subtitle { font-size: 21px; }
-  }
-</style>
-</head>
-<body>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LA MAISON ALIVE — RemoRR SK | Je suis Alive. Et vous ?</title>
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <style>
+    :root {
+      --noir-profond: #0A0A0A;
+      --noir-anthracite: #141414;
+      --noir-carte: #181716;
+      --or-royal: #D4AF37;
+      --or-champagne: #F3E5AB;
+      --blanc-ivoire: #F8F6F0;
+      --bordeaux-noble: #5A1A26;
+      --texte-doux: #D4D0C8;
+    }
 
-<div class="outer-frame">
-  <div class="inner-frame">
-    <div class="brand-header">Éditions de la Maison Alive</div>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
 
-    <!-- Monogramme Vectoriel L'Éclat de l'Impact -->
-    <div class="monogram-box">
-      <svg viewBox="0 0 120 120" xmlns="http://w3.org">
-        <defs>
-          <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#DFBD74"/>
-            <stop offset="50%" stop-color="#C59B48"/>
-            <stop offset="100%" stop-color="#9E7328"/>
-          </linearGradient>
-        </defs>
-        <circle cx="60" cy="60" r="56" fill="none" stroke="url(#goldGrad)" stroke-width="1.5"/>
-        <!-- Jambe gauche gris anthracite -->
-        <polygon points="56,22 30,96 42,96 60,42" fill="#4A4E54"/>
-        <!-- Barre horizontale -->
-        <polygon points="43,72 77,72 75,78 41,78" fill="url(#goldGrad)"/>
-        <!-- Jambe droite frappée d'or -->
-        <polygon points="60,22 64,22 90,96 76,96 58,42" fill="url(#goldGrad)"/>
-        <!-- Vecteur de l'impact -->
-        <line x1="25" y1="88" x2="95" y2="30" stroke="#F4F1EA" stroke-width="1.5" opacity="0.85"/>
-      </svg>
-    </div>
+    body {
+      background-color: var(--noir-profond);
+      background-image: radial-gradient(circle at 50% 0%, rgba(212, 175, 55, 0.08) 0%, transparent 50%);
+      color: var(--blanc-ivoire);
+      font-family: 'Montserrat', sans-serif;
+      line-height: 1.75;
+      padding: 20px;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
 
-    <h1>JE SUIS ALIVE.</h1>
-    <div class="subtitle">Et vous ?</div>
-    <div class="tagline">Plus qu'un survivant. Vivant. — Mes cicatrices sont mon armure.</div>
-    <div class="motto">RemoRR SK — San kombin’ Doubout’Dèyè Ça — Stand up behind that until death</div>
+    /* Cadre extérieur noble */
+    .outer-frame {
+      max-width: 1120px;
+      margin: 0 auto;
+      border: 1.5px solid rgba(212, 175, 55, 0.55);
+      padding: 8px;
+      position: relative;
+      background-color: var(--noir-profond);
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.85);
+    }
 
-    <div class="divider"></div>
+    .inner-frame {
+      border: 1px solid rgba(212, 175, 55, 0.25);
+      padding: 60px 32px 45px;
+      text-align: center;
+      position: relative;
+    }
 
-    <div class="story-section">
-      <p><span class="highlight-gold">1er mai 2007. Lauricisque, Guadeloupe.</span> Né le 8 décembre 1985, un jeune homme de <span class="highlight-gold">vingt et un ans</span> fait face au canon d'un fusil à pompe à bout portant. Alors que la foule fuit pour sauver sa peau, un cri en créole déchire l'air : <em>« Non pa fè-y sa ! »</em> Il détourne la mort qui allait frapper son ami et prend la cartouche de plein fouet.</p>
-      <p>Condamné par les médecins à ne plus jamais marcher ni tenir assis, <span class="highlight-gold">RemoRR SK</span> livre bien plus qu'un témoignage. De seize années de combat silencieux contre le syndrome de la queue de cheval à son parcours de père debout pour son fils (né en 2006 en Guadeloupe) et sa fille (née en 2020 à Montpellier), il raconte la victoire de l'esprit sur l'adversité.</p>
-      <p>De ces cicatrices est née <span class="highlight-gold">La Maison Alive</span> : une philosophie où la blessure cesse d'être un fardeau caché pour devenir une armure d'or.</p>
-    </div>
+    /* Fil d'or Kintsugi animé au scroll */
+    .kintsugi-thread {
+      position: fixed;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 1120px;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.22;
+    }
 
-    <div class="memorial-box">
-      <div class="memorial-title">Mémoire de Pierre et d'Âme • 1972 — 2021</div>
-      <h2>Hommage aux Trois Tours Gabarre de Lauricisque</h2>
-      <p>Édifiées entre 1972 et 1975 à Pointe-à-Pitre, ces trois tours de dix-neuf étages — longtemps les plus hauts édifices résidentiels de Guadeloupe — ont abrité toute une génération de familles entre mangrove et port de pêche.</p>
-      <p>Démolies entre 2019 et 2021, elles ont disparues du paysage physique, mais demeurent debout dans nos cœurs, nos esprits et nos âmes à travers ce récit.</p>
-    </div>
+    .content-layer {
+      position: relative;
+      z-index: 1;
+    }
 
-    <div class="editions-title">Les Éditions Officielles</div>
+    /* En-tête & Monogramme */
+    .brand-header {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 6px;
+      text-transform: uppercase;
+      color: var(--or-royal);
+      margin-bottom: 32px;
+    }
 
-<!-- SECTION : LES ÉDITIONS OFFICIELLES (MISE À JOUR CHARTE & CONTENU DÉC. 2026) -->
+    .monogram-box {
+      width: 115px;
+      height: 115px;
+      margin: 0 auto 32px;
+      transition: transform 0.6s ease;
+    }
+    .monogram-box:hover { transform: scale(1.05); }
 
+    h1 {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(32px, 5vw, 48px);
+      font-weight: 600;
+      letter-spacing: 5px;
+      color: var(--blanc-ivoire);
+      margin-bottom: 6px;
+      text-shadow: 0 4px 20px rgba(0, 0, 0, 0.7);
+    }
 
-<section id="editions" class="lma-editions-section">
-  <div class="lma-editions-header">
-    <h2>Les Éditions Officielles</h2>
-    <p>« Je suis Alive. Et vous ? » — L’œuvre fondatrice de RemoRR SK</p>
-  </div>
+    .subtitle {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(24px, 3.5vw, 32px);
+      font-style: italic;
+      color: var(--or-champagne);
+      margin-bottom: 24px;
+    }
 
-  <div class="lma-editions-grid">
-    <!-- 1. ÉDITION COLLECTOR (45,00 €) -->
-<article class="edition-card collector">
-  <span class="badge" style="background-color: #5A1A26; color: #F8F6F0;">Tirage Limité • 50 Exemplaires</span>
-  <h3>Édition Collector</h3>
-  <p class="subtitle">Couverture Rigide Mate A5 (64 pages) • Numéroté &amp; Signé</p>
-  <p class="price">45,00 €</p>
-  <p class="description">
-    Ouvrage relié sur papier supérieur blanc couché réunissant les <strong>5 Actes et 14 Chapitres</strong>, 
-    la réflexion sur les parents seuls et l'hommage aux <em>Trois Tours Gabarre (1972–2021)</em>. 
-    Inclut en exclusivité la page numérotée signée à la main, la <strong>Postface Collector</strong>, 
-    les <strong>3 Mots d'Histoire</strong>, le <strong>Lexique créole</strong> et le <strong>Carnet de Résilience (4 pages)</strong>.
-  </p>
-  <a href="#cercle-prive" class="btn-edition">Accès Prioritaire • Q1 2027</a>
-</article>
+    .tagline {
+      font-size: 12px;
+      letter-spacing: 3.5px;
+      text-transform: uppercase;
+      color: #A8A49C;
+      margin-bottom: 14px;
+    }
 
-<!-- 2. ÉDITION STANDARD (18,90 €) -->
-<article class="edition-card standard">
-  <span class="badge">Édition Grand Public</span>
-  <h3>Édition Standard</h3>
-  <p class="subtitle">Format Broché Souple A5 (61 pages) • Finition Mate</p>
-  <p class="price">18,90 €</p>
-  <p class="description">
-    L'intégralité du témoignage (<strong>5 Actes, 14 Chapitres</strong> et réflexion sur les parents seuls), 
-    accompagnée de l'hommage aux <em>Trois Tours Gabarre</em>, des <strong>3 Mots d'Histoire</strong>, 
-    de la <strong>Chronologie (1985–2026)</strong>, du <strong>Lexique créole</strong> et du <strong>Carnet de Résilience (3 pages)</strong>.
-  </p>
-  <a href="#cercle-prive" class="btn-edition">Accès Prioritaire • Q1 2027</a>
-</article>
+    .motto {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 18px;
+      font-style: italic;
+      color: var(--or-royal);
+      margin-bottom: 42px;
+    }
 
-<!-- 3. ÉDITION NUMÉRIQUE MÉMORIELLE (8,99 €) -->
-<article class="edition-card numerique">
-  <span class="badge">Format Numérique Interactif</span>
-  <h3>Je suis Alive. Et vous ?</h3>
-  <p class="subtitle">E-Book PDF Haute Définition (65 pages) • Sommaire Cliquable</p>
-  <p class="price">8,99 €</p>
-  <p class="description">
-    Le récit complet doté d'une navigation interactive, enrichi d'un <strong>cahier d'archives visuelles (4 photos)</strong> 
-    des Trois Tours Gabarre, du <strong>Lexique créole</strong> et d'un <strong>supplément de 4 textes inédits</strong> 
-    réservés à la version digitale.
-  </p>
-  <a href="#cercle-prive" class="btn-edition">Bientôt Disponible • Q1 2027</a>
-</article>
-    </article>
-  </div>
-</section>
+    .divider {
+      width: 90px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--or-royal), transparent);
+      margin: 42px auto;
+    }
 
-      
-<!-- DÉBUT SECTION LISTE D'ATTENTE VIP (AVEC CONFIRMATION INTÉGRÉE GRATUITE) -->
-<section id="cercle-prive" style="background-color: #161616; border: 1px solid #D4AF37; max-width: 680px; margin: 60px auto; padding: 40px 25px; text-align: center; color: #F8F6F0;">
-  <p style="font-family: 'Montserrat', sans-serif; font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: #D4AF37; margin: 0 0 10px 0;">
-    Cercle Privé • Avant-Première Q1 2027
-  </p>
-  <h2 style="font-family: 'Cinzel', serif; font-size: 24px; letter-spacing: 2px; color: #F8F6F0; margin: 0 0 15px 0; font-weight: 600;">
-    ACCÈS PRIORITAIRE AUX CRÉATIONS
-  </h2>
-  <p id="vip-intro" style="font-family: 'Cormorant Garamond', serif; font-size: 19px; line-height: 1.5; color: #F3E5AB; margin: 0 0 25px 0;">
-    Soyez informé en exclusivité de l’ouverture officielle des Éditions et des collections <em>L’Armure d’Or</em> &amp; <em>L’Or Solaire</em>.
-  </p>
+    /* Récit fondateur */
+    .story-section {
+      max-width: 740px;
+      margin: 0 auto;
+      text-align: left;
+      font-size: 15.5px;
+      color: var(--texte-doux);
+    }
 
-  <form id="form-vip" action="https://formspree.io/f/mqpbgenp" method="POST" style="display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; max-width: 500px; margin: 0 auto;">
-    <input type="email" name="email" required placeholder="Votre adresse e-mail..." aria-label="Votre adresse e-mail" style="flex: 1 1 260px; padding: 14px 16px; background-color: #0A0A0A; border: 1px solid #D4AF37; color: #F8F6F0; font-family: 'Montserrat', sans-serif; font-size: 14px; outline: none;">
-    <button type="submit" style="flex: 0 1 auto; padding: 14px 28px; background-color: #D4AF37; border: 1px solid #D4AF37; color: #0A0A0A; font-family: 'Montserrat', sans-serif; font-size: 13px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; cursor: pointer;">
-      Rejoindre le Cercle
-    </button>
-    <div style="width: 100%; margin-top: 12px; font-family: 'Montserrat', sans-serif; font-size: 11px; color: #A0A0A0; line-height: 1.4;">
-      <label style="cursor: pointer;">
-        <input type="checkbox" name="rgpd_consent" required style="accent-color: #D4AF37; margin-right: 6px; vertical-align: middle;">
-        J’accepte de recevoir l’invitation d’ouverture de La Maison Alive (<a href="confidentialite.html" style="color: #D4AF37; text-decoration: underline;">Politique de confidentialité</a>).
-      </label>
-    </div>
-  </form>
+    .story-section p { margin-bottom: 20px; }
 
-  <div id="vip-merci" style="display: none; padding: 20px 10px;">
-    <p style="font-family: 'Cinzel', serif; font-size: 20px; color: #D4AF37; letter-spacing: 2px; margin: 0 0 12px 0;">
-      BIENVENUE DANS LE CERCLE
-    </p>
-    <p style="font-family: 'Cormorant Garamond', serif; font-size: 19px; color: #F8F6F0; margin: 0 0 10px 0;">
-      Votre adresse a bien été enregistrée. Vous recevrez votre invitation privée dès l'ouverture officielle.
-    </p>
-    <p style="font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 17px; color: #F3E5AB; margin: 0;">
-      « San Kombin’ Doubout’ Dèyè Ça »
-    </p>
-  </div>
+    .highlight-gold {
+      color: var(--or-champagne);
+      font-weight: 600;
+    }
 
-  <script>
-    document.getElementById("form-vip").addEventListener("submit", async function(e) {
-      e.preventDefault();
-      var form = e.target;
-      var response = await fetch(form.action, {
-        method: form.method,
-        body: new FormData(form),
-        headers: { 'Accept': 'application/json' }
-      });
-      if (response.ok) {
-        form.style.display = "none";
-        document.getElementById("vip-intro").style.display = "none";
-        document.getElementById("vip-merci").style.display = "block";
-      }
-    });
-  </script>
-</section>
+    /* Hommage Trois Tours Gabarre */
+    .memorial-box {
+      max-width: 740px;
+      margin: 50px auto;
+      background: linear-gradient(135deg, var(--noir-carte) 0%, #111111 100%);
+      border-left: 3px solid var(--or-royal);
+      border-top: 1px solid rgba(212, 175, 55, 0.25);
+      border-right: 1px solid rgba(212, 175, 55, 0.25);
+      border-bottom: 1px solid rgba(212, 175, 55, 0.25);
+      padding: 32px 28px;
+      text-align: left;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+    }
 
-<!-- FIN SECTION LISTE D'ATTENTE VIP -->
+    .memorial-title {
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 3.5px;
+      text-transform: uppercase;
+      color: var(--or-royal);
+      margin-bottom: 10px;
+    }
 
+    .memorial-box h2 {
+      font-family: 'Cinzel', serif;
+      font-size: 21px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      color: var(--blanc-ivoire);
+      margin-bottom: 14px;
+    }
 
-    <div class="footer">
-      <div><strong>LA MAISON ALIVE</strong> — Éditions &amp; Création</div>
-      <div class="footer-links">
-        <a href="mailto:contact@lamaisonalive.com">contact@lamaisonalive.com</a> •
-        <a href="https://instagram.com" target="_blank">Instagram : @LAMAISONALIVE.OFFICIEL</a> •
-        <a href="https://tiktok.com" target="_blank">TikTok : @LAMAISONALIVE.OFFICIEL</a>
-      </div>    <p style="margin-top: 1.5rem; font-size: 0.9rem;">
-      <a href="mentions-legales.html" style="color: #D4AF37; text-decoration: none;">Mentions Légales</a> • 
-      <a href="cgv.html" style="color: #D4AF37; text-decoration: none;">CGV</a> • 
-      <a href="confidentialite.html" style="color: #D4AF37; text-decoration: none;">Confidentialité</a> • 
-      <a href="cgv.html#retractation" style="color: #D4AF37; text-decoration: none;">Rétractation</a>
-    </p>
-      <div>© 2026 RemoRR SK — Tous droits réservés.</div>
-    </div>
-  </div>
-</div>
+    .memorial-box p {
+      font-size: 14.5px;
+      color: var(--texte-doux);
+      margin-bottom: 12px;
+    }
+    .memorial-box p:last-child { margin-bottom: 0; }
 
-</body>
-</html>
+    /* Section Les Éditions Officielles */
+    .lma-editions-section {
+      padding: 3rem 0 2rem;
+    }
+
+    .lma-editions-header {
+      text-align: center;
+      max-width: 780px;
+      margin: 0 auto 3rem auto;
+    }
+
+    .lma-editions-header h2 {
+      font-family: 'Cinzel', serif;
+      color: var(--or-royal);
+      font-size: clamp(22px, 3vw, 28px);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin-bottom: 0.6rem;
+    }
+
+    .lma-editions-header p {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      color: var(--or-champagne);
+      font-size: 1.3rem;
+    }
+
+    .lma-editions-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 2rem;
+      max-width: 1020px;
+      margin: 0 auto;
+      text-align: left;
+    }
+
+    .lma-edition-card {
+      background-color: var(--noir-carte);
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      padding: 2.25rem 1.75rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .lma-edition-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--or-royal);
+      box-shadow: 0 14px 35px rgba(0, 0, 0, 0.7);
+    }
+
+    .lma-edition-card.collector {
+      background: linear-gradient(180deg, #1E0F13 0%, #161616 45%, #0A0A0A 100%);
+      border: 1.5px solid var(--or-royal);
+      box-shadow: 0 12px 35px rgba(90, 26, 38, 0.3);
+    }
+
+    .lma-badge {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      padding: 0.4rem 0.85rem;
+      margin-bottom: 1.25rem;
+      align-self: flex-start;
+    }
+
+    .lma-badge.collector-badge {
+      background-color: var(--bordeaux-noble);
+      color: var(--blanc-ivoire);
+      border: 1px solid var(--or-royal);
+    }
+
+    .lma-badge.standard-badge {
+      background-color: var(--noir-profond);
+      color: var(--or-champagne);
+      border: 1px solid rgba(243, 229, 171, 0.4);
+    }
+
+    .lma-badge.ebook-badge {
+      background-color: var(--noir-profond);
+      color: var(--or-royal);
+      border: 1px solid rgba(212, 175, 55, 0.4);
+    }
+
+    .lma-edition-title {
+      font-family: 'Cinzel', serif;
+      color: var(--blanc-ivoire);
+      font-size: 1.4rem;
+      letter-spacing: 0.06em;
+      margin-bottom: 0.35rem;
+    }
+
+    .lma-edition-subtitle {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      color: var(--or-champagne);
+      font-size: 1.1rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .lma-edition-price {
+      font-family: 'Cinzel', serif;
+      color: var(--or-royal);
+      font-size: 1.85rem;
+      font-weight: 700;
+      margin-bottom: 1.25rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.22);
+    }
+
+    .lma-edition-desc {
+      color: var(--texte-doux);
+      font-size: 0.9rem;
+      line-height: 1.65;
+      margin-bottom: 1.75rem;
+      flex-grow: 1;
+    }
+
+    .lma-edition-desc strong {
+      color: var(--or-champagne);
+      font-weight: 600;
+    }
+
+    .lma-edition-btn {
+      display: block;
+      text-align: center;
+      padding: 0.95rem 1.2rem;
+      font-family: 'Cinzel', serif;
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: all 0.3s ease;
+    }
+
+    .lma-edition-btn.primary {
+      background-color: var(--or-royal);
+      color: var(--noir-profond);
+      border: 1px solid var(--or-royal);
+    }
+
+    .lma-edition-btn.primary:hover {
+      background-color: var(--or-champagne);
+      border-color: var(--or-champagne);
+    }
+
+    .lma-edition-btn.secondary {
+      background-color: transparent;
+      color: var(--or-royal);
+      border: 1px solid var(--or-royal);
+    }
+
+    .lma-edition-btn.secondary:hover {
+      background-color: rgba(212, 175, 55, 0.12);
+      color: var(--or-champagne);
+    }
+
+    /* Section Cercle Privé VIP */
+    .vip-box {
+      background: linear-gradient(180deg, var(--noir-carte) 0%, #101010 100%);
+      border: 1px solid var(--or-royal);
+      max-width: 700px;
+      margin: 60px auto 40px;
+      padding: 44px 28px;
+      text-align: center;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.7);
+    }
+
+    .vip-eyebrow {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 3.5px;
+      text-transform: uppercase;
+      color: var(--or-royal);
+      margin-bottom: 10px;
+    }
+
+    .vip-box h2 {
+      font-family: 'Cinzel', serif;
+      font-size: 24px;
+      letter-spacing: 2.5px;
+      color: var(--blanc-ivoire);
+      margin-bottom: 15px;
+      font-weight: 600;
+    }
+
+    #vip-intro {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 20px;
+      line-height: 1.5;
+      color: var(--or-champagne);
+      margin-bottom: 28px;
+    }
+
+    #form-vip {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
