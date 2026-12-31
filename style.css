@@ -1,14 +1,17 @@
 /* ==========================================================================
-   CHARTE VISUELLE OFFICIELLE — LA MAISON ALIVE
+   CHARTE VISUELLE OFFICIELLE — LA MAISON ALIVE (ÉDITION 2027)
    Typographies : Cinzel | Cormorant Garamond | Montserrat
    ========================================================================== */
+
 @import url('https://googleapis.com');
 
 :root {
   --noir-profond: #0A0A0A;
-  --noir-anthracite: #161616;
+  --noir-anthracite: #141414;
+  --noir-carte: #181716;
   --or-royal: #D4AF37;
   --or-champagne: #F3E5AB;
+  --or-lueur: rgba(212, 175, 55, 0.25);
   --blanc-ivoire: #F8F6F0;
   --bordeaux-noble: #5A1A26;
   --vert-emeraude: #0F4C3A;
@@ -20,131 +23,185 @@
   padding: 0;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 body {
   background-color: var(--noir-profond);
+  background-image: radial-gradient(circle at 50% 0%, rgba(212, 175, 55, 0.06) 0%, transparent 55%);
   color: var(--blanc-ivoire);
   font-family: 'Montserrat', sans-serif;
-  line-height: 1.6;
+  line-height: 1.65;
   -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
 }
 
 /* ==========================================================================
-   EN-TÊTE & NAVIGATION
+   EN-TÊTE & NAVIGATION (EFFET VERRE NOIR & FILET D'OR)
    ========================================================================== */
+
 header {
-  background-color: var(--noir-profond);
+  background-color: rgba(10, 10, 10, 0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   border-bottom: 1px solid rgba(212, 175, 55, 0.35);
-  padding: 24px 20px;
+  padding: 26px 20px;
   text-align: center;
   position: sticky;
   top: 0;
   z-index: 100;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.65);
 }
 
 header h1 {
   font-family: 'Cinzel', serif;
-  font-size: 26px;
-  letter-spacing: 4px;
+  font-size: clamp(22px, 3.5vw, 30px);
+  letter-spacing: 5px;
   color: var(--or-royal);
   text-transform: uppercase;
   font-weight: 600;
+  text-shadow: 0 2px 15px rgba(212, 175, 55, 0.2);
 }
 
 header .devise {
   font-family: 'Cormorant Garamond', serif;
-  font-size: 17px;
+  font-size: 18px;
   font-style: italic;
   color: var(--or-champagne);
   margin-top: 6px;
+  letter-spacing: 0.5px;
 }
 
 nav {
-  margin-top: 16px;
+  margin-top: 18px;
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 18px;
+  gap: 22px;
 }
 
 nav a {
   color: var(--blanc-ivoire);
   text-decoration: none;
   font-size: 11px;
-  letter-spacing: 2px;
+  letter-spacing: 2.2px;
   text-transform: uppercase;
+  position: relative;
+  padding-bottom: 4px;
   transition: color 0.3s ease;
+}
+
+nav a::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 0;
+  height: 1px;
+  background-color: var(--or-royal);
+  transition: width 0.3s ease, left 0.3s ease;
 }
 
 nav a:hover {
   color: var(--or-royal);
 }
 
+nav a:hover::after {
+  width: 100%;
+  left: 0;
+}
+
 /* ==========================================================================
-   SECTIONS & TITRES DE COLLECTIONS
+   SECTIONS, FIL KINTSUGI & TITRES DE COLLECTIONS
    ========================================================================== */
+
 main {
-  max-width: 1120px;
+  max-width: 1180px;
   margin: 0 auto;
-  padding: 40px 20px;
+  padding: 50px 20px 80px;
+  position: relative;
 }
 
 .section-pole {
-  margin-bottom: 70px;
-  padding-top: 20px;
+  margin-bottom: 85px;
+  padding-top: 30px;
+  position: relative;
+}
+
+/* Séparateur Kintsugi doré entre les sections */
+.section-pole::before {
+  content: "✦";
+  display: block;
+  text-align: center;
+  color: var(--or-royal);
+  font-size: 14px;
+  letter-spacing: 8px;
+  margin-bottom: 24px;
+  opacity: 0.7;
 }
 
 .pole-header {
   text-align: center;
-  margin-bottom: 35px;
+  margin-bottom: 45px;
 }
 
 .pole-badge {
   display: inline-block;
   font-size: 10px;
-  letter-spacing: 3px;
+  letter-spacing: 3.5px;
   text-transform: uppercase;
   color: var(--or-royal);
-  margin-bottom: 8px;
+  border: 1px solid rgba(212, 175, 55, 0.4);
+  background: rgba(212, 175, 55, 0.08);
+  padding: 5px 14px;
+  margin-bottom: 14px;
 }
 
 .pole-header h2 {
   font-family: 'Cinzel', serif;
-  font-size: 24px;
-  letter-spacing: 2.5px;
+  font-size: clamp(22px, 3vw, 28px);
+  letter-spacing: 3px;
   color: var(--blanc-ivoire);
   text-transform: uppercase;
+  font-weight: 600;
 }
 
 .pole-header p {
   font-family: 'Cormorant Garamond', serif;
-  font-size: 19px;
+  font-size: 20px;
   color: var(--or-champagne);
-  max-width: 650px;
-  margin: 10px auto 0;
+  max-width: 680px;
+  margin: 12px auto 0;
+  line-height: 1.5;
 }
 
 /* ==========================================================================
-   GRILLE & CARTES PRODUITS
+   GRILLE & CARTES PRODUITS (ESTHÉTIQUE ÉCRIN DE LUXE)
    ========================================================================== */
+
 .grille-produits {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 28px;
+  grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+  gap: 30px;
 }
 
 .carte-produit {
-  background-color: var(--noir-anthracite);
-  border: 1px solid rgba(212, 175, 55, 0.3);
-  padding: 24px;
+  background: linear-gradient(180deg, var(--noir-carte) 0%, var(--noir-anthracite) 100%);
+  border: 1px solid rgba(212, 175, 55, 0.25);
+  padding: 26px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  transition: border-color 0.3s ease, transform 0.3s ease;
+  position: relative;
+  overflow: hidden;
+  transition: border-color 0.4s ease, transform 0.4s ease, box-shadow 0.4s ease;
 }
 
 .carte-produit:hover {
   border-color: var(--or-royal);
-  transform: translateY(-3px);
+  transform: translateY(-5px);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.75), 0 0 20px rgba(212, 175, 55, 0.12);
 }
 
 /* Accents spécifiques par collection */
@@ -157,98 +214,163 @@ main {
 }
 
 .carte-produit.coffret-signature {
-  border: 1px solid var(--or-royal);
+  border: 1px solid rgba(212, 175, 55, 0.6);
+  background: linear-gradient(180deg, #1E1919 0%, #121212 100%);
 }
 
+/* Cadre image avec zoom subtil au survol */
 .carte-produit img {
   width: 100%;
   aspect-ratio: 1 / 1;
   object-fit: cover;
   background-color: var(--noir-profond);
-  border: 1px solid rgba(212, 175, 55, 0.15);
-  margin-bottom: 18px;
+  border: 1px solid rgba(212, 175, 55, 0.2);
+  margin-bottom: 20px;
+  transition: transform 0.6s ease, border-color 0.4s ease;
+}
+
+.carte-produit:hover img {
+  transform: scale(1.025);
+  border-color: rgba(212, 175, 55, 0.5);
 }
 
 .carte-produit .tag-collection {
-  font-size: 10px;
+  display: inline-block;
+  align-self: flex-start;
+  font-size: 9.5px;
+  font-weight: 600;
   letter-spacing: 2px;
   text-transform: uppercase;
   color: var(--or-champagne);
-  margin-bottom: 6px;
+  margin-bottom: 8px;
+}
+
+/* Badge Bordeaux Lie-de-Vin pour Édition Collector & Rituel Souverain */
+.carte-produit .tag-collector,
+.carte-produit.armure-or .tag-collection {
+  background-color: var(--bordeaux-noble);
+  color: var(--blanc-ivoire);
+  padding: 4px 10px;
+  border: 1px solid rgba(212, 175, 55, 0.4);
 }
 
 .carte-produit h3 {
   font-family: 'Cinzel', serif;
   font-size: 18px;
-  letter-spacing: 1px;
+  letter-spacing: 1.2px;
   color: var(--blanc-ivoire);
   margin-bottom: 10px;
+  line-height: 1.35;
 }
 
 .carte-produit .description {
   font-size: 13px;
-  color: #CCCCCC;
-  margin-bottom: 18px;
+  color: #D0CDC5;
+  margin-bottom: 20px;
+  flex-grow: 1;
 }
 
 .carte-produit .prix {
   font-family: 'Cinzel', serif;
-  font-size: 20px;
+  font-size: 21px;
   color: var(--or-royal);
   font-weight: 700;
-  margin-bottom: 16px;
+  margin-bottom: 18px;
+  letter-spacing: 1px;
 }
 
 /* ==========================================================================
-   BOUTONS DE COMMANDE (LIENS STRIPE)
+   BOUTONS DE COMMANDE (LIENS STRIPE — EFFET REFLET D'OR)
    ========================================================================== */
+
 .btn-commander {
   display: block;
   width: 100%;
-  padding: 14px 20px;
+  padding: 15px 20px;
   background-color: var(--or-royal);
   color: var(--noir-profond);
   text-align: center;
   text-decoration: none;
-  font-size: 12px;
+  font-size: 11.5px;
   font-weight: 700;
-  letter-spacing: 2px;
+  letter-spacing: 2.2px;
   text-transform: uppercase;
   border: 1px solid var(--or-royal);
-  transition: background-color 0.3s ease, color 0.3s ease;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.35s ease;
 }
 
 .btn-commander:hover {
   background-color: transparent;
   color: var(--or-royal);
+  box-shadow: 0 0 18px rgba(212, 175, 55, 0.3);
+}
+
+/* ==========================================================================
+   ANIMATIONS AU DÉFILEMENT (SCROLL REVEAL)
+   ========================================================================== */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
 }
 
 /* ==========================================================================
    PIED DE PAGE (FOOTER LÉGAL)
    ========================================================================== */
+
 footer {
   background-color: var(--noir-anthracite);
-  border-top: 1px solid rgba(212, 175, 55, 0.3);
-  padding: 40px 20px;
+  border-top: 1px solid rgba(212, 175, 55, 0.35);
+  padding: 48px 20px;
   text-align: center;
   font-size: 12px;
-  color: #A0A0A0;
+  color: #A8A49C;
 }
 
 footer .liens-legaux {
-  margin: 15px 0;
+  margin: 18px 0;
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 16px;
+  gap: 20px;
 }
 
 footer a {
   color: var(--or-champagne);
   text-decoration: none;
+  letter-spacing: 0.8px;
+  transition: color 0.3s ease;
 }
 
 footer a:hover {
   color: var(--or-royal);
   text-decoration: underline;
+}
+
+/* ==========================================================================
+   RESPONSIVE MOBILE
+   ========================================================================== */
+
+@media (max-width: 640px) {
+  header {
+    padding: 18px 14px;
+  }
+  nav {
+    gap: 12px;
+  }
+  .grille-produits {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+  .carte-produit {
+    padding: 20px;
+  }
 }
